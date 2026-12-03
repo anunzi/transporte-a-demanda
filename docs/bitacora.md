@@ -56,3 +56,7 @@
 - El vídeo de Matías (54 s, 1920×1080, 3,8 MB) va en la cabecera de la portada, en lugar de la ilustración: con controles, sin reproducción automática, con imagen de portada (fotograma de «Transporte a demanda») y subtítulos en castellano (`assets/video/tad-presentacion.vtt`). Si el vídeo no carga, se ve la ilustración.
 - Los tiempos de los subtítulos se ajustaron mirando los cambios de escena, no la voz: pendiente de que Matías confirme que el texto coincide con la locución final.
 - 2026-11-16: Matías confirma que el vídeo se ve bien y los subtítulos están sincronizados. Primera entrega enviada a Guillermo para revisión.
+
+## 2026-12-03 — Propuesta de MVP para Ocaña (pedido de Matías)
+- Guillermo pide una versión inicial más barata para arrancar en Ocaña antes de la plataforma completa: 2 vehículos (1 PMR), rutas fijas, base de usuarios propia (sin Tarjeta Ciudadana), API para el agente de voz, webapp de reservas y del conductor. Equipo: Matías + QA.
+- Propuesta: `docs/propuesta-mvp-ocana.md` (65.000 € + IVA, 12 semanas, servicio anual 24.000 €). Costes y margen en `docs/privado/` (fuera del repositorio).
