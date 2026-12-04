@@ -60,3 +60,4 @@
 ## 2026-12-03 — Propuesta de MVP para Ocaña (pedido de Matías)
 - Guillermo pide una versión inicial más barata para arrancar en Ocaña antes de la plataforma completa: 2 vehículos (1 PMR), rutas fijas, base de usuarios propia (sin Tarjeta Ciudadana), API para el agente de voz, webapp de reservas y del conductor. Equipo: Matías + QA.
 - Propuesta: `docs/propuesta-mvp-ocana.md` (65.000 € + IVA, 12 semanas, servicio anual 24.000 €). Costes y margen en `docs/privado/` (fuera del repositorio).
+- 2026-12-04: ajustes de Matías a la propuesta: la reserva no avisa al conductor (el sistema arma el itinerario al cerrar el plazo); Guillermo lleva la relación con el ayuntamiento; SLA 24 h; sin referencias a la plataforma completa; Ocaña + 3 municipios y hasta 10 rutas; topes de 2.000 llamadas y 2.000 SMS sin cobro por exceso; proveedores con ENS nombrados. Servicio anual sube a 28.800 € por los topes mayores.
