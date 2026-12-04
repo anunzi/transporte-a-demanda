@@ -17,6 +17,8 @@ El servicio funciona con:
 - **rutas y paradas fijas**, físicas y virtuales;
 - una **base de usuarios propia** del servicio.
 
+En cifras:
+
 - **Precio de implantación**: 65.000 € más IVA.
 - **Plazo**: 12 semanas hasta la puesta en producción, más 4 semanas de acompañamiento.
 - **Servicio anual**, a partir del fin del acompañamiento: 28.800 € al año (2.400 € al mes). Incluye alojamiento, agente de voz, SMS, soporte y mantenimiento.
