@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plataforma Digital TAD — datos del portal web del viajero (TAD.viajero)
+   arraigIA — datos del portal web del viajero (TAD.viajero)
 
    Amplía window.TAD con lo que data.js no trae y necesita el portal:
    viajes recurrentes, próximos viajes (además del de hoy) e historial de la

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plataforma Digital TAD — datos ficticios compartidos (window.TAD)
+   arraigIA — datos ficticios compartidos (window.TAD)
 
    Todo lo que muestran las pantallas sale de aquí. Para cambiar un dato,
    se cambia en este archivo y se actualiza en todas las pantallas.
@@ -19,7 +19,7 @@
 
   var DATOS = /*DATOS-INICIO*/{
   "meta": {
-    "nombre": "Plataforma Digital TAD",
+    "nombre": "arraigIA",
     "territorio": "Comarca de la Sierra Norte",
     "fecha": "2026-04-14",
     "diaSemana": "martes",

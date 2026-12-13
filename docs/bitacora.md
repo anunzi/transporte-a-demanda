@@ -61,3 +61,9 @@
 - Guillermo pide una versión inicial más barata para arrancar en Ocaña antes de la plataforma completa: 2 vehículos (1 PMR), rutas fijas, base de usuarios propia (sin Tarjeta Ciudadana), API para el agente de voz, webapp de reservas y del conductor. Equipo: Matías + QA.
 - Propuesta: `docs/propuesta-mvp-ocana.md` (65.000 € + IVA, 12 semanas, servicio anual 24.000 €). Costes y margen en `docs/privado/` (fuera del repositorio).
 - 2026-12-04: ajustes de Matías a la propuesta: la reserva no avisa al conductor (el sistema arma el itinerario al cerrar el plazo); Guillermo lleva la relación con el ayuntamiento; SLA 24 h; sin referencias a la plataforma completa; Ocaña + 3 municipios y hasta 10 rutas; topes de 2.000 llamadas y 2.000 SMS sin cobro por exceso; proveedores con ENS nombrados. Servicio anual sube a 28.800 € por los topes mayores.
+
+## 2026-12-13 — Logo arraigIA (Matías)
+- Matías pasó el logo nuevo «arraigIA», que reemplaza al de TAD en toda la maqueta.
+- Del logo original (cuadrado) salen cuatro archivos en `tad-mockup/assets/`: `logo-arraigia.webp` (completo, en el acceso), `logo-arraigia-horizontal.png` (solo el nombre, en cabeceras), `logo-arraigia-horizontal-blanco.png` (para fondos oscuros: menú lateral, pie, app) y `logo-arraigia-icono.png` (la «a» con la hoja: menú plegado y `favicon.ico`).
+- Las páginas ahora cargan el logo como imagen (antes iba el SVG copiado en línea): para cambiarlo basta con sustituir esos archivos. Se borraron `logo-tad.svg` y `logo-tad-compacto.svg`; `herramientas/iconos.py` genera el `<img>`.
+- El nombre «Plataforma Digital TAD» pasa a «arraigIA» en títulos y textos. Siguen igual: los colores de la marca, el vídeo de la portada (dice «TAD») y los códigos de reserva `TAD-2026-…`.

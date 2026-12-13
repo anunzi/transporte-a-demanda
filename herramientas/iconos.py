@@ -5,8 +5,8 @@ Uso:  python herramientas/iconos.py tad-mockup/control/mapa.html [otro.html …]
 En el HTML se escriben marcadores y el script los reemplaza en el mismo archivo:
   {{i:mapa}}                 icono de assets/icons/mapa.svg (20 px, clase .c-icon)
   {{i:mapa:lg}}              el mismo a 24 px (.c-icon--lg)
-  {{logo:full}}              logo horizontal en línea (toma el color del texto)
-  {{logo:compact:clase}}     logo compacto con una clase CSS
+  {{logo:full}}              logotipo horizontal (imagen); {{logo:full:oscuro}} en blanco, para fondos oscuros
+  {{logo:compact:clase}}     icono del logo con una clase CSS
 Después de correrlo no queda ningún marcador. Correrlo dos veces no cambia nada.
 Los iconos se copian en línea (y no con <img>) para que tomen el color del texto
 y para que la maqueta funcione también abriendo el archivo con doble clic.
@@ -27,21 +27,21 @@ def icono(nombre, grande=False):
     return svg.replace(' width="20" height="20"', f' class="{clase}" aria-hidden="true" focusable="false"')
 
 
+PREFIJO = ""  # ruta relativa a la raíz de la maqueta desde el archivo que se procesa
+
+
 def logo(tipo, clase=""):
-    ruta = RAIZ / "assets" / ("logo-tad-compacto.svg" if tipo == "compact" else "logo-tad.svg")
-    s = ruta.read_text(encoding="utf-8").strip()
-    s = re.sub(r"<title[^>]*>.*?</title>", "", s)
-    s = re.sub(r' width="\d+" height="\d+" role="img" aria-labelledby="t"', "", s)
-    s = s.replace('fill="#2e7d4f" stroke="#2e7d4f"', 'style="fill:var(--logo-route);stroke:var(--logo-route)"')
-    s = s.replace('stroke="#2e7d4f"', 'style="stroke:var(--logo-route)"')
-    s = s.replace('fill="#ffffff"', 'style="fill:var(--logo-bg)"')
-    s = s.replace("#0b3d6b", "currentColor")
+    """Logo como imagen: compact = icono; full = logotipo horizontal (blanco con «oscuro» en la clase)."""
+    if tipo == "compact":
+        archivo = "logo-arraigia-icono.png"
+    elif "oscuro" in clase:
+        archivo = "logo-arraigia-horizontal-blanco.png"
+    else:
+        archivo = "logo-arraigia-horizontal.png"
+    clase = " ".join(c for c in clase.split() if c != "oscuro")
     oculto = any(k in clase for k in ("bo-sidebar__logo", "pub-header__logo", "app-bar__logo"))
-    etiqueta = "Plataforma Digital TAD" if tipo == "full" else "TAD"
-    attrs = ' aria-hidden="true" focusable="false"' if oculto else f' role="img" aria-label="{etiqueta}"'
-    if clase:
-        attrs = f' class="{clase}"' + attrs
-    return s.replace("<svg ", "<svg" + attrs + " ", 1)
+    attrs = f' class="{clase}"' if clase else ""
+    return f'<img{attrs} src="{PREFIJO}assets/{archivo}" alt="{"" if oculto else "arraigIA"}">'
 
 
 def expandir(texto):
@@ -55,8 +55,10 @@ def main():
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(1)
+    global PREFIJO
     for arg in sys.argv[1:]:
         p = Path(arg)
+        PREFIJO = "../" * (len(p.resolve().relative_to(RAIZ).parts) - 1)
         antes = p.read_text(encoding="utf-8")
         despues = expandir(antes)
         resto = re.findall(r"\{\{(?:i|logo):[^}]*\}\}", despues)

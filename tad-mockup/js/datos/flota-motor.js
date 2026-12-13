@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plataforma Digital TAD — datos de apoyo para Motor de optimización y Flota
+   arraigIA — datos de apoyo para Motor de optimización y Flota
    (sesión 3b). Amplía window.TAD; se carga DESPUÉS de js/data.js.
 
    Aquí solo va lo que no existe en data.js: parámetros extra de las reglas,

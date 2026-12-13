@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plataforma Digital TAD — datos de las apps móviles (window.TAD.apps)
+   arraigIA — datos de las apps móviles (window.TAD.apps)
 
    Datos que solo usan las apps (bloque 5) y que no están en js/data.js:
    ajustes del perfil de Josefa, métodos de pago guardados en la app,
@@ -16,7 +16,7 @@
   window.TAD.apps = {
     /** Central de operaciones (la que atiende el teléfono y el chat). */
     central: {
-      nombre: "Central TAD",
+      nombre: "Central arraigIA",
       telefono: "900 XXX XXX",
       operadora: "op1"
     },

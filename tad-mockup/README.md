@@ -1,6 +1,6 @@
-# Plataforma Digital TAD — maqueta
+# arraigIA — maqueta
 
-Maqueta visual, navegable y **no funcional** de la Plataforma Digital TAD (Transporte de Viajeros a Demanda). Sirve para presentar el proyecto: todo lo que se ve es HTML, CSS y JavaScript con **datos ficticios**. No hay servidor, no se guarda nada y nadie inicia sesión de verdad.
+Maqueta visual, navegable y **no funcional** de la arraigIA (Transporte de Viajeros a Demanda). Sirve para presentar el proyecto: todo lo que se ve es HTML, CSS y JavaScript con **datos ficticios**. No hay servidor, no se guarda nada y nadie inicia sesión de verdad.
 
 Publicada en: https://dodgerblue-aardvark-898542.hostingersite.com/
 
@@ -30,11 +30,11 @@ Dependencias externas: tipografía Inter (Google Fonts), librería de mapas Leaf
 
 ## Cambiar la marca
 
-La marca TAD es provisional. Para cambiarla:
+La marca es arraigIA (antes, la provisional TAD). Para cambiarla:
 
 1. **Colores**: `css/tokens.css`. Las pantallas no tienen colores propios; todo sale de ahí.
-2. **Logo**: `assets/logo-tad.svg` y `assets/logo-tad-compacto.svg`. En las páginas va copiado en línea: después de cambiar los SVG, volver a generar (ver «Añadir o cambiar una pantalla»).
-3. **Nombre**: buscar «Plataforma Digital TAD» en los HTML y en `js/data.js` (`meta.nombre`).
+2. **Logo**: `assets/logo-arraigia.webp` (completo), `logo-arraigia-horizontal.png` (logotipo), `logo-arraigia-horizontal-blanco.png` (para fondos oscuros) y `logo-arraigia-icono.png` (icono y `favicon.ico`). Las páginas los cargan como imagen: basta con sustituir los archivos con el mismo nombre.
+3. **Nombre**: buscar «arraigIA» en los HTML y en `js/data.js` (`meta.nombre`).
 
 Después, correr `python herramientas/contraste.py` para comprobar que los colores nuevos siguen cumpliendo la accesibilidad.
 

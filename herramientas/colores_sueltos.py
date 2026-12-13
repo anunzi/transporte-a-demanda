@@ -6,7 +6,7 @@ Regla del brief: ninguna pantalla ni componente define colores propios; todo sal
 los tokens (var(--...)). Se revisan:
 - archivos .css y .js completos (sin comentarios),
 - en .html y .svg: bloques <style>, atributos style="" y atributos fill/stroke/color.
-Se ignoran tokens.css y los dos SVG del logo (un SVG externo no puede leer variables).
+Se ignora tokens.css.
 Sale con código 1 si encuentra alguno.
 """
 import re
@@ -15,7 +15,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 MAQUETA = RAIZ / "tad-mockup"
-EXCLUIDOS = {"css/tokens.css", "assets/logo-tad.svg", "assets/logo-tad-compacto.svg"}
+EXCLUIDOS = {"css/tokens.css"}
 
 NOMBRES = ("white|black|red|green|blue|yellow|orange|purple|gray|grey|silver|navy|teal|"
            "maroon|olive|lime|aqua|fuchsia|pink|brown|gold|beige|tan|cyan|magenta|indigo|violet")

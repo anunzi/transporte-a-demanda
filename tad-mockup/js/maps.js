@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plataforma Digital TAD — mapas (window.TADMapa)
+   arraigIA — mapas (window.TADMapa)
 
    En la página, antes de este archivo (y después de data.js):
      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"

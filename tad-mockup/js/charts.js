@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plataforma Digital TAD — gráficos en SVG (window.TADGrafico)
+   arraigIA — gráficos en SVG (window.TADGrafico)
 
    Sin librerías. Los colores son tokens de tokens.css («--chart-1», «--ruta-r2»…),
    así que si cambia la paleta cambian los gráficos. Cada gráfico lleva título y

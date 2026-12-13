@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plataforma Digital TAD — navegación (window.TADNav)
+   arraigIA — navegación (window.TADNav)
 
    Lee <body data-page="control-mapa" data-module="control"> y:
    - marca con aria-current="page" el enlace del menú que apunta a esa pantalla

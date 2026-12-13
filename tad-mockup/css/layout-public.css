@@ -29,6 +29,7 @@
 .pub-header__inner { display: flex; align-items: center; gap: var(--sp-6); min-height: 72px; }
 .pub-header__brand { display: inline-flex; align-items: center; color: var(--logo-ink); text-decoration: none; }
 .pub-header__logo { height: 36px; width: auto; }
+.pub-footer__logo { height: 32px; width: auto; }
 .pub-nav { flex: 1; }
 .pub-nav__list { display: flex; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
 .pub-nav__link {

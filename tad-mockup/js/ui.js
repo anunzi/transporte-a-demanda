@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plataforma Digital TAD — comportamiento visual (window.TADUI)
+   arraigIA — comportamiento visual (window.TADUI)
 
    Solo apariencia: nada se guarda ni se envía. Se activa con atributos en
    el HTML, sin escribir JavaScript en cada pantalla:

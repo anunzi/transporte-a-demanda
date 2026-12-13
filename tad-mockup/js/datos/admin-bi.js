@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plataforma Digital TAD — datos y cálculos de Administración pública y BI
+   arraigIA — datos y cálculos de Administración pública y BI
 
    Amplía window.TAD (js/data.js) con lo que solo usan las pantallas de
    admin/ y bi/. Se carga después de data.js:

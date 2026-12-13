@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plataforma Digital TAD — datos de apoyo de CRM y Económica (bloque 3c)
+   arraigIA — datos de apoyo de CRM y Económica (bloque 3c)
 
    Amplía window.TAD con datos que no están en js/data.js y que solo usan
    crm/bandeja.html, crm/usuario.html, economica/tarifas.html y
