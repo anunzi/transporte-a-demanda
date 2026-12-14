@@ -115,3 +115,14 @@ Va en la cabecera de la portada, en el lugar de la ilustración actual, con esta
 - sin sonido si arranca solo;
 - con subtítulos;
 - si el vídeo no carga, se ve la ilustración actual en su lugar.
+
+## Versión arraigIA (2026-12-14, pedido por Matías)
+
+El vídeo original se editó para quitar la marca TAD, sin rehacer la animación ni la locución:
+
+- **Escena 3 (10–16 s)**: el pictograma de la furgoneta se sustituye por el logotipo «arraigIA» en blanco, que aparece cuando la voz dice «Esto es…».
+- **Escena 6 (28–31 s)**: en el móvil, la cabecera muestra el icono y el logotipo de arraigIA, y el mensaje empieza con «arraigIA: tu viaje está confirmado.».
+- **Cierre (48–54 s)**: el logo TAD se sustituye por el icono de arraigIA y el logotipo debajo; el lema no cambia.
+- **Voz**: se quitó la palabra «TAD» en las dos frases donde aparecía. Ahora dice «Esto es… transporte a demanda» y «Personas que nos mueven». Los subtítulos se ajustaron igual.
+- Si se quiere que la voz diga «arraigIA», hace falta generar esas dos frases con la misma voz de ElevenLabs con la que se hizo la locución (o rehacer la locución completa).
+- El script que hace la edición está fuera del repositorio; el vídeo final es `tad-mockup/assets/video/arraigia-presentacion.mp4`.

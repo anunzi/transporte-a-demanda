@@ -67,3 +67,8 @@
 - Del logo original (cuadrado) salen cuatro archivos en `tad-mockup/assets/`: `logo-arraigia.webp` (completo, en el acceso), `logo-arraigia-horizontal.png` (solo el nombre, en cabeceras), `logo-arraigia-horizontal-blanco.png` (para fondos oscuros: menú lateral, pie, app) y `logo-arraigia-icono.png` (la «a» con la hoja: menú plegado y `favicon.ico`).
 - Las páginas ahora cargan el logo como imagen (antes iba el SVG copiado en línea): para cambiarlo basta con sustituir esos archivos. Se borraron `logo-tad.svg` y `logo-tad-compacto.svg`; `herramientas/iconos.py` genera el `<img>`.
 - El nombre «Plataforma Digital TAD» pasa a «arraigIA» en títulos y textos. Siguen igual: los colores de la marca, el vídeo de la portada (dice «TAD») y los códigos de reserva `TAD-2026-…`.
+
+## 2026-12-14 — Vídeo de la portada en versión arraigIA (Matías)
+- Se editó el vídeo de Matías para quitar la marca TAD: logotipo arraigIA en la escena azul, cabecera y mensaje del móvil, y cierre con el icono y el logotipo. Detalle en `docs/guion-video.md`.
+- La voz no se regrabó: se quitó la palabra «TAD» de las dos frases («Esto es… transporte a demanda», «Personas que nos mueven»). Los subtítulos se ajustaron igual.
+- Los archivos pasan a llamarse `assets/video/arraigia-presentacion.*` (nombre nuevo para que los navegadores no sigan mostrando el vídeo viejo guardado en caché). Copia en Descargas: `arraigIA_video_presentacion.mp4`.
