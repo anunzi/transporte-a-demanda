@@ -30,6 +30,6 @@ Una sola aplicación de servidor, con una API que usan todos los canales. Es suf
 
 ## Por confirmar en la fase 0
 
-- Dónde está el servidor de LiveKit y si cumple lo prometido en la propuesta: datos en la UE, centros de datos en España y proveedor con ENS alta.
+- **Voz: hay que decidir dónde va.** Según la sesión del panel de Anunzi (29 de diciembre de 2026), lo que se usa hoy no es un servidor propio sino LiveKit Cloud, compartido con todos los clientes de Anunzi, con agentes en Frankfurt y, como opción, en Virginia. No cumple lo prometido en la propuesta: no hay centros de datos en España, no hay constancia de ENS y no está demostrado que todos los datos queden en la UE. Además, las grabaciones están en un almacenamiento con dominio público y no tienen plazo de borrado por defecto.
 - Transcripción, voz y modelo de IA del agente, con tratamiento de datos en la UE.
 - Proveedores de telefonía, SMS y mapas.

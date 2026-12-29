@@ -1,7 +1,7 @@
 # Ambientes
 
 ::: warning Estado
-**Staging**: servidor contratado el 29 de diciembre de 2026, todavía sin preparar. **Producción**: sin crear; la cuenta de AWS se abre a mediados de febrero.
+**Staging**: servidor contratado y asegurado el 29 de diciembre de 2026, todavía sin la plataforma. **Producción**: sin crear; la cuenta de AWS se abre a mediados de febrero.
 :::
 
 | | Staging | Producción |
@@ -30,8 +30,11 @@
 **Staging**
 
 1. Contratar el VPS. Hecho el 29 de diciembre de 2026, por 12 meses (caduca el 29 de diciembre de 2027).
-2. **Matías** autoriza el acceso de esta sesión con una clave SSH, sin enviar contraseñas por chat.
-3. **Claude** asegura el servidor (cortafuegos, acceso solo con clave, actualizaciones automáticas) e instala Docker, PostgreSQL con PostGIS y la publicación automática.
+2. Acceso con una clave SSH propia de este servidor (alias `tad-staging` en el equipo de Matías). Hecho.
+3. Seguridad: acceso solo con clave, cortafuegos con los puertos 22, 80 y 443, bloqueo de intentos repetidos y actualizaciones automáticas. Docker instalado. Hecho.
+4. **Claude** instala PostgreSQL con PostGIS, la plataforma y la publicación automática, cuando exista el repositorio del producto.
+
+Los puertos que publica Docker no pasan por el cortafuegos del servidor. Por eso Docker está configurado para publicar solo en local, y hacia fuera se abre únicamente el servidor web.
 
 **Producción**
 
