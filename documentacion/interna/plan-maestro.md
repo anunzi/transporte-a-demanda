@@ -95,7 +95,7 @@ Los dos primeros cambian lo acordado y conviene que Guillermo los deje **por esc
 | Verificación | Base de usuarios propia; Tarjeta Ciudadana quedaba fuera | API de Tarjeta Ciudadana |
 | Piloto con vecinos | Semanas 9 a 11, con el 40 % del pago a su inicio | Después del 31 de marzo; antes, pruebas internas |
 | Avisos | SMS y correo | WhatsApp, SMS y llamada de recordatorio |
-| Voz | Plataforma de voz de Anunzi | LiveKit en servidor europeo propio |
+| Voz | Plataforma de voz de Anunzi | LiveKit. Dónde se aloja está por decidir |
 
 ## Decisiones abiertas
 
@@ -107,6 +107,7 @@ Los dos primeros cambian lo acordado y conviene que Guillermo los deje **por esc
 | Rutas, paradas, horarios y capacidades | Ayuntamiento | 15 de enero |
 | Qué hito sustituye al inicio del piloto en el pago del 40 % | Matías y Guillermo | 15 de enero |
 | Transcripción, voz y modelo de IA con datos en la UE | Matías | 15 de enero |
+| Dónde va LiveKit: servidor propio en AWS España (lo más probable, unos 55 € al mes más) o LiveKit Cloud, que obliga a cambiar la propuesta. Ver [Arquitectura](./tecnica/arquitectura.md) | Matías | 1 de febrero |
 | Responsable de calidad | Matías | 15 de enero |
 | Fecha del piloto y de la apertura | Matías y ayuntamiento | 31 de marzo |
 

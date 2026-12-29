@@ -12,7 +12,7 @@ Una sola aplicación de servidor, con una API que usan todos los canales. Es suf
 | Servidor y API | Node.js y TypeScript. API REST documentada con OpenAPI |
 | Base de datos | PostgreSQL con PostGIS |
 | Tareas programadas | Cierre del día, avisos y encuesta, con reintentos |
-| Agente de voz | LiveKit en servidor propio de la UE, aparte del alojamiento de la plataforma, conectado a la misma API |
+| Agente de voz | LiveKit, aparte del alojamiento de la plataforma (dónde, por decidir), conectado a la misma API |
 | Alojamiento | Producción en AWS, región España (Aragón). Staging en un VPS de Hostinger. Ver [ambientes](./ambientes.md) |
 
 ## Módulos del servidor
