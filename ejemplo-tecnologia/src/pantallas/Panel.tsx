@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Accessibility, Bus, CalendarCheck, ChartColumn, Plus, Route, Search, Users, X } from 'lucide-react'
 import { toast } from 'sonner'
-import logo from '../logo-arraigia-horizontal-blanco.png'
 import { useCambiarEstado, useReservas } from '../consultas'
 import { activas, FECHA, horaEn, nombreParada, PLAZAS, rutaDe, servicio, SERVICIOS, vehiculoDe, type Canal, type Estado } from '../datos'
 import { FormularioReserva } from '../FormularioReserva'
@@ -30,7 +29,7 @@ export function Panel() {
   return (
     <div className="flex min-h-[calc(100dvh-4rem)]">
       <aside className="hidden w-60 shrink-0 bg-marca-900 p-4 text-white lg:block">
-        <img src={logo} alt="arraigIA" className="mb-8 h-9 w-auto" />
+        <p className="mb-8 px-3 text-lg leading-tight font-bold">Transporte a demanda<span className="block text-sm font-normal text-white/75">Mesa de Ocaña</span></p>
         <ul className="space-y-1 text-sm">
           {MENU.map(({ t, I }, i) => (
             <li key={t} aria-current={i === 0 ? 'page' : undefined}

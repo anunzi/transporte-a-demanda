@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { CheckCheck, CircleCheck } from 'lucide-react'
-import logo from '../logo-arraigia-horizontal.png'
 import { FECHA, horaEn, nombreParada, servicio, type Reserva } from '../datos'
 import { FormularioReserva } from '../FormularioReserva'
 import { Boton } from '../ui/base'
@@ -10,7 +9,7 @@ export function Vecino({ irA }: { irA: (v: string) => void }) {
   return (
     <div className="mx-auto max-w-lg px-4 pb-12">
       <header className="flex items-center justify-between py-5">
-        <img src={logo} alt="arraigIA" className="h-9 w-auto" />
+        <p className="leading-tight font-bold text-marca-900">Transporte a demanda<span className="block text-sm font-normal text-tinta-600">Mesa de Ocaña</span></p>
         <span className="text-sm text-tinta-600">Hola, Carmen</span>
       </header>
       <main className="rounded-2xl border border-tinta-300 bg-white p-5 shadow-xs sm:p-8">

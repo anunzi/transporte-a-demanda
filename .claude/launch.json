@@ -23,6 +23,28 @@
         "dev"
       ],
       "port": 8770
+    },
+    {
+      "name": "documentacion-interna",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "documentacion",
+        "run",
+        "interna"
+      ],
+      "port": 8771
+    },
+    {
+      "name": "documentacion-usuarios",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "documentacion",
+        "run",
+        "usuarios"
+      ],
+      "port": 8772
     }
   ]
 }

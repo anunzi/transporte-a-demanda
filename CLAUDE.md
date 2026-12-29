@@ -1,5 +1,22 @@
 # Transporte a demanda — guía para Claude
 
+## Producto en desarrollo: «Transporte a demanda, Mesa de Ocaña» (desde el 2026-12-29)
+La propuesta del MVP está aprobada. **El 31 de marzo de 2027 se presenta el producto terminado, sin abrir a los vecinos.** Esta es la sesión principal del proyecto.
+
+- **Documento central**: `documentacion/interna/plan-maestro.md`. **Leerlo siempre antes de trabajar en el producto**; manda sobre cualquier otro documento.
+- **Hoja de ruta**: `documentacion/interna/hoja-de-ruta.md`. **Decisiones nuevas**: `documentacion/interna/proyecto/decisiones.md` (y no en la bitácora, que es de la maqueta).
+- **Tareas**: solo en ClickUp, carpeta Kuanthico, lista «Transporte a Demanda» (id `1800880000001743`). No copiar el estado de las tareas en los documentos.
+- **Documentación**: `documentacion/interna/` (equipo) y `documentacion/usuarios/` (vecinos, oficina, conductores) son dos sitios separados. Lo interno nunca va en el de usuarios. Al terminar una función, se documenta.
+- **Nombre**: «Transporte a demanda, Mesa de Ocaña». **arraigIA es otro proyecto, más grande**: su nombre y su logo no aparecen en este producto.
+- **Verificación de usuarios**: API de Tarjeta Ciudadana, no una base propia. **Voz**: LiveKit en servidor europeo; Retell ya no se usa.
+- **Tecnología aprobada**: React, Vite, TypeScript, Tailwind, shadcn/ui, Node.js, PostgreSQL con PostGIS, AWS España. El código irá en un repositorio nuevo y privado.
+- **Ambientes**: staging y producción, en cuentas separadas. Claude trabaja solo en staging; producción, solo con el OK de Matías. Nunca datos reales en staging ni en el repositorio.
+- `ejemplo-tecnologia/` fue una muestra para decidir la tecnología; no es el inicio del producto.
+
+**Todo lo que sigue se refiere a la maqueta (`tad-mockup/`)**, que se queda como está y sirve de referencia visual. El idioma, el tono y la prohibición de credenciales y datos personales valen también para el producto.
+
+## Maqueta
+
 Maqueta visual de la **Plataforma Digital TAD** (Transporte de Viajeros a Demanda).
 Es un proyecto **aparte del panel de Anunzi**: no comparte código, base de datos ni despliegues con `anunzi-panel`.
 
