@@ -4,8 +4,25 @@
     {
       "name": "tad-mockup",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "tad-mockup"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "tad-mockup"
+      ],
       "port": 8765
+    },
+    {
+      "name": "ejemplo-tecnologia",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "ejemplo-tecnologia",
+        "run",
+        "dev"
+      ],
+      "port": 8770
     }
   ]
 }

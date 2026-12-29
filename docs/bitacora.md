@@ -72,3 +72,11 @@
 - Se editó el vídeo de Matías para quitar la marca TAD: logotipo arraigIA en la escena azul, cabecera y mensaje del móvil, y cierre con el icono y el logotipo. Detalle en `docs/guion-video.md`.
 - La voz no se regrabó: se quitó la palabra «TAD» de las dos frases («Esto es… transporte a demanda», «Personas que nos mueven»). Los subtítulos se ajustaron igual.
 - Los archivos pasan a llamarse `assets/video/arraigia-presentacion.*` (nombre nuevo para que los navegadores no sigan mostrando el vídeo viejo guardado en caché). Copia en Descargas: `arraigIA_video_presentacion.mp4`.
+
+## 2026-12-29 — MVP de Ocaña aprobado (Matías)
+- La propuesta del 4 de diciembre está aprobada. **31 de marzo de 2027: presentar el producto terminado, sin abrirlo todavía a los vecinos.**
+- El contrato no exige certificación ENS (se mantienen las medidas de seguridad comprometidas en la propuesta).
+- **Voz**: LiveKit en nuestro servidor europeo. Retell ya no se usa.
+- **Avisos por WhatsApp**, en lugar de los SMS de la propuesta. Pendiente: acordar el cambio con el ayuntamiento y decidir qué pasa con quien no tiene WhatsApp.
+- Responsable de calidad sin definir (Clari u otra persona). Matías pide a Guillermo los datos operativos del ayuntamiento.
+- Antes de aprobar la tecnología, Matías pide un ejemplo visual: `ejemplo-tecnologia/` (React, Vite, TypeScript, Tailwind, Radix, TanStack Query), con datos ficticios y servidor simulado. No es el inicio del desarrollo. **Tecnología y carga de tareas en ClickUp: a la espera de su OK.**

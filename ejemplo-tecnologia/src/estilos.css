@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Inter';
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Mismos colores que tad-mockup/css/tokens.css */
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-marca-900: #0b3d6b;
+  --color-marca-800: #0f4a8a;
+  --color-marca-700: #1457a3;
+  --color-marca-500: #2b7fd6;
+  --color-marca-100: #e3effb;
+  --color-verde-800: #1f5c39;
+  --color-verde-700: #2e7d4f;
+  --color-verde-300: #7fd1a0;
+  --color-verde-100: #e4f3ea;
+  --color-naranja-800: #9a4500;
+  --color-naranja-100: #fdebd9;
+  --color-rojo-800: #9b1c1c;
+  --color-rojo-100: #fbe4e4;
+  --color-amarillo-500: #f2b705;
+  --color-violeta-800: #4f2c8a;
+  --color-violeta-100: #efe9f8;
+  --color-tinta-900: #14202b;
+  --color-tinta-800: #1f2d3a;
+  --color-tinta-700: #3a4a5a;
+  --color-tinta-600: #556372;
+  --color-tinta-500: #6b7a89;
+  --color-tinta-300: #c3ccd5;
+  --color-tinta-100: #eef2f6;
+  --color-fondo: #f6f8fb;
+}
+
+@layer base {
+  html { scrollbar-gutter: stable; }
+  body { @apply bg-fondo text-tinta-900 font-sans antialiased; }
+  button:not(:disabled), [role='option'], label { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-marca-700); outline-offset: 2px; }
+  .oscuro :focus-visible { outline-color: var(--color-amarillo-500); }
+}
+
+@keyframes entrar { from { opacity: 0; transform: translateY(6px); } }
+.entrar { animation: entrar 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
