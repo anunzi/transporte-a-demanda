@@ -1,11 +1,12 @@
 # Ambientes
 
 ::: warning Estado
-Definidos, **todavía no creados**. Falta la cuenta de AWS, que abre Matías.
+**Staging**: servidor contratado el 29 de diciembre de 2026, todavía sin preparar. **Producción**: sin crear; la cuenta de AWS se abre a mediados de febrero.
 :::
 
 | | Staging | Producción |
 | --- | --- | --- |
+| Dónde | VPS KVM 2 de Hostinger en Francia, con Ubuntu 24.04, solo para este proyecto | AWS, región España |
 | Para qué | Construir, probar y enseñar avances | Servicio real |
 | Datos | Solo ficticios | Reales |
 | Tarjeta Ciudadana | Simulador o entorno de pruebas | API real |
@@ -17,18 +18,27 @@ Definidos, **todavía no creados**. Falta la cuenta de AWS, que abre Matías.
 
 ## Reglas
 
-1. Son **dos cuentas separadas**: nada de staging puede llegar a producción.
+1. Son **dos proveedores y dos cuentas separadas**, como pide el ENS para la categoría MEDIA (medida mp.sw.1): nada de staging puede llegar a producción.
 2. Nunca se copian datos de producción a staging.
-3. Las claves se guardan en el gestor de secretos de cada cuenta, nunca en el código ni en esta documentación.
-4. La infraestructura se describe en código, para poder recrearla.
+3. Las claves se guardan fuera del código: en producción, en el gestor de secretos de AWS; en staging, en el propio servidor con acceso restringido. Nunca en el repositorio ni en esta documentación.
+4. La infraestructura se describe en código y todo va en contenedores Docker, con la misma versión de PostgreSQL en los dos ambientes, para que pasar a AWS sea instalar lo mismo.
 5. Las sesiones de Claude trabajan solo en staging.
-6. No se usa el alojamiento de Anunzi, donde están la maqueta y otros clientes.
+6. No se usan el alojamiento ni el VPS de Anunzi, donde están la maqueta y otros clientes.
 
 ## Pasos para crearlos
 
-1. **Matías** abre la cuenta de AWS a nombre de la empresa, con doble factor, y activa la región España.
-2. **Matías** crea dentro dos cuentas, staging y producción, y pone una alerta de gasto en cada una.
-3. **Matías** da acceso a esta sesión solo a staging, con un permiso temporal y sin enviar claves por chat.
-4. **Claude** comprueba los servicios contra el certificado ENS y estima el coste mensual.
-5. **Matías** aprueba el coste.
-6. **Claude** crea staging y prepara producción con el mismo código. **Matías** la activa.
+**Staging**
+
+1. Contratar el VPS. Hecho el 29 de diciembre de 2026, por 12 meses (caduca el 29 de diciembre de 2027).
+2. **Matías** autoriza el acceso de esta sesión con una clave SSH, sin enviar contraseñas por chat.
+3. **Claude** asegura el servidor (cortafuegos, acceso solo con clave, actualizaciones automáticas) e instala Docker, PostgreSQL con PostGIS y la publicación automática.
+
+**Producción**
+
+1. **Matías** abre la cuenta de AWS a nombre de la empresa, con doble factor, región España y alerta de gasto. Antes del 15 de febrero.
+2. **Claude** la deja preparada en código y **Matías** la activa. Antes del 26 de febrero, para que la prueba de intrusión se haga sobre el sistema definitivo, sin datos reales.
+3. Empieza con un servidor, base de datos gestionada sin réplica y copias diarias. La réplica se añade si el servicio lo necesita.
+
+## Certificado ENS de AWS
+
+El [certificado](https://d1.awsstatic.com/certifications/ENSHighCertificate_05062025.pdf) es de categoría ALTA e incluye la región España y los servicios previstos: EC2, RDS, S3, EBS, Backup, CloudWatch, KMS, Secrets Manager y WAF. **Se renueva el 23 de marzo de 2027**: hay que comprobar el nuevo antes de la presentación.

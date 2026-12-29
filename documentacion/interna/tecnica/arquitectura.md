@@ -12,8 +12,8 @@ Una sola aplicación de servidor, con una API que usan todos los canales. Es suf
 | Servidor y API | Node.js y TypeScript. API REST documentada con OpenAPI |
 | Base de datos | PostgreSQL con PostGIS |
 | Tareas programadas | Cierre del día, avisos y encuesta, con reintentos |
-| Agente de voz | LiveKit en servidor propio de la UE, conectado a la misma API |
-| Alojamiento | AWS, región España (Aragón) |
+| Agente de voz | LiveKit en servidor propio de la UE, aparte del alojamiento de la plataforma, conectado a la misma API |
+| Alojamiento | Producción en AWS, región España (Aragón). Staging en un VPS de Hostinger. Ver [ambientes](./ambientes.md) |
 
 ## Módulos del servidor
 
@@ -30,6 +30,6 @@ Una sola aplicación de servidor, con una API que usan todos los canales. Es suf
 
 ## Por confirmar en la fase 0
 
-- Servicios concretos de AWS: que estén cubiertos por el certificado ENS vigente, y su precio.
+- Dónde está el servidor de LiveKit y si cumple lo prometido en la propuesta: datos en la UE, centros de datos en España y proveedor con ENS alta.
 - Transcripción, voz y modelo de IA del agente, con tratamiento de datos en la UE.
 - Proveedores de telefonía, SMS y mapas.

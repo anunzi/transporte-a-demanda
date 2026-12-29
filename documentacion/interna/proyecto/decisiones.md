@@ -4,6 +4,8 @@ Una línea por decisión, la más reciente arriba. Las del periodo de la maqueta
 
 | Fecha | Decisión | Quién |
 | --- | --- | --- |
+| 2026-12-29 | Staging en un VPS de Hostinger (Francia), contratado por 12 meses, solo con datos ficticios. Producción en AWS España, que se abre en febrero | Matías |
+| 2026-12-29 | LiveKit no se aloja con la plataforma: va en su propio servidor | Matías |
 | 2026-12-29 | El proyecto se llama «Transporte a demanda, Mesa de Ocaña». arraigIA es otro proyecto, más grande | Matías |
 | 2026-12-29 | Los usuarios se verifican con la API de Tarjeta Ciudadana, no con una base propia. Detalles pendientes | Matías |
 | 2026-12-29 | Avisos por WhatsApp, probablemente también SMS, y llamada de recordatorio | Matías |
