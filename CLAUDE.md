@@ -9,7 +9,7 @@ La propuesta del MVP está aprobada. **El 31 de marzo de 2027 se presenta el pro
 - **Documentación**: `documentacion/interna/` (equipo) y `documentacion/usuarios/` (vecinos, oficina, conductores) son dos sitios separados. Lo interno nunca va en el de usuarios. Al terminar una función, se documenta.
 - **Nombre**: «Transporte a demanda, Mesa de Ocaña». **arraigIA es otro proyecto, más grande**: su nombre y su logo no aparecen en este producto.
 - **Verificación de usuarios**: API de Tarjeta Ciudadana, no una base propia. **Voz**: LiveKit en servidor europeo; Retell ya no se usa.
-- **Tecnología aprobada**: React, Vite, TypeScript, Tailwind, shadcn/ui, Node.js, PostgreSQL con PostGIS, AWS España. El código irá en un repositorio nuevo y privado.
+- **Tecnología aprobada**: React, Vite, TypeScript, Tailwind, shadcn/ui, Node.js, PostgreSQL con PostGIS, AWS España. El código va en el repositorio privado `anunzi/tad-mesa-ocana` (en este equipo, `C:\Users\info\Documents\tad-mesa-ocana`).
 - **Ambientes**: staging en un VPS de Hostinger propio del proyecto (no el VPS «Anunzi») y producción en AWS España, en cuentas separadas. Claude trabaja solo en staging; producción, solo con el OK de Matías. Nunca datos reales en staging ni en el repositorio.
 - `ejemplo-tecnologia/` fue una muestra para decidir la tecnología; no es el inicio del producto.
 
