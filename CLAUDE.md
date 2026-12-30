@@ -1,24 +1,12 @@
-# Transporte a demanda — guía para Claude
+# Maqueta de arraigIA — guía para Claude
 
-## Producto en desarrollo: «Transporte a demanda, Mesa de Ocaña» (desde el 2026-12-29)
-La propuesta del MVP está aprobada. **El 31 de marzo de 2027 se presenta el producto terminado, sin abrir a los vecinos.** Esta es la sesión principal del proyecto.
-
-- **Documento central**: `documentacion/interna/plan-maestro.md`. **Leerlo siempre antes de trabajar en el producto**; manda sobre cualquier otro documento.
-- **Hoja de ruta**: `documentacion/interna/hoja-de-ruta.md`. **Decisiones nuevas**: `documentacion/interna/proyecto/decisiones.md` (y no en la bitácora, que es de la maqueta).
-- **Tareas**: solo en ClickUp, carpeta Kuanthico, lista «Transporte a Demanda» (id `1800880000001743`). No copiar el estado de las tareas en los documentos.
-- **Documentación**: `documentacion/interna/` (equipo) y `documentacion/usuarios/` (vecinos, oficina, conductores) son dos sitios separados. Lo interno nunca va en el de usuarios. Al terminar una función, se documenta.
-- **Nombre**: «Transporte a demanda, Mesa de Ocaña». **arraigIA es otro proyecto, más grande**: su nombre y su logo no aparecen en este producto.
-- **Verificación de usuarios**: API de Tarjeta Ciudadana, no una base propia. **Voz**: LiveKit en servidor europeo; Retell ya no se usa.
-- **Tecnología aprobada**: React, Vite, TypeScript, Tailwind, shadcn/ui, Node.js, PostgreSQL con PostGIS, AWS España. El código va en el repositorio privado `anunzi/tad-mesa-ocana` (en este equipo, `C:\Users\info\Documents\tad-mesa-ocana`).
-- **Ambientes**: staging en un VPS de Hostinger propio del proyecto (no el VPS «Anunzi») y producción en AWS España, en cuentas separadas. Claude trabaja solo en staging; producción, solo con el OK de Matías. Nunca datos reales en staging ni en el repositorio.
-- `ejemplo-tecnologia/` fue una muestra para decidir la tecnología; no es el inicio del producto.
-
-**Todo lo que sigue se refiere a la maqueta (`tad-mockup/`)**, que se queda como está y sirve de referencia visual. El idioma, el tono y la prohibición de credenciales y datos personales valen también para el producto.
-
-## Maqueta
-
-Maqueta visual de la **Plataforma Digital TAD** (Transporte de Viajeros a Demanda).
+Maqueta visual de **arraigIA**, la plataforma de transporte de viajeros a demanda (nació como «Plataforma Digital TAD»). Está terminada y publicada; aquí se siguen haciendo sus cambios.
 Es un proyecto **aparte del panel de Anunzi**: no comparte código, base de datos ni despliegues con `anunzi-panel`.
+
+## Dos proyectos separados (desde el 2026-12-30)
+- Este repositorio y su sesión son **solo la maqueta de arraigIA**.
+- El producto real, «Transporte a demanda, Mesa de Ocaña», vive en `anunzi/tad-mesa-ocana` (en este equipo, `C:\Users\info\Documents\tad-mesa-ocana`), con su documentación, sus reglas y su propia sesión. **Desde aquí no se modifica.**
+- `ejemplo-tecnologia/` fue una muestra para elegir la tecnología de ese producto; se conserva como referencia.
 
 ## Punto de partida
 - El documento de partida es `docs/punto-de-partida.md` (el brief completo de la maqueta, copiado tal cual lo pasó Matías). **Leerlo entero antes de escribir código**; es la especificación y manda sobre cualquier suposición.
@@ -29,8 +17,8 @@ Es un proyecto **aparte del panel de Anunzi**: no comparte código, base de dato
 - **En la interfaz de la maqueta**: castellano de España («ayuntamiento», «municipio», «viajero», «conductor», «PMR»), como pide el brief. Tampoco voseo.
 
 ## Marca
-- La maqueta sale con la marca **TAD** («Plataforma Digital TAD»). **No lleva marca de Kuanthico ni de Anunzi**: no nombrarlas en ninguna pantalla.
-- La marca TAD es provisional y puede cambiar: nombre, logo y colores deben vivir en un solo lugar (logo SVG + `css/tokens.css`) para poder cambiarlos sin tocar las pantallas.
+- La maqueta lleva la marca **arraigIA** desde el 2026-12-13 (reemplazó a TAD). **No lleva marca de Kuanthico ni de Anunzi**: no nombrarlas en ninguna pantalla.
+- El logo son los archivos `tad-mockup/assets/logo-arraigia*` y los colores están en `css/tokens.css`: se cambian ahí, sin tocar las pantallas. Los colores y los códigos `TAD-2026-…` siguen siendo los de la marca anterior.
 - No nombrar en la interfaz a los proveedores tecnológicos que se usen por detrás. Sin logos reales de administraciones, de la Unión Europea ni de empresas (única excepción: el logo de Cl@ve en el acceso, pedido por Matías).
 
 ## Reglas de trabajo

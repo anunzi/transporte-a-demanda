@@ -81,3 +81,6 @@
 - Responsable de calidad sin definir (Clari u otra persona). Matías pide a Guillermo los datos operativos del ayuntamiento.
 - Antes de aprobar la tecnología, Matías pide un ejemplo visual: `ejemplo-tecnologia/` (React, Vite, TypeScript, Tailwind, Radix, TanStack Query), con datos ficticios y servidor simulado. No es el inicio del desarrollo. **Tecnología y carga de tareas en ClickUp: a la espera de su OK.**
 - 2026-12-29: Matías aprueba la tecnología. Aclara que **arraigIA es el proyecto grande** y que este se llama «Transporte a demanda, Mesa de Ocaña». Desde aquí, las decisiones del producto se anotan en `documentacion/interna/proyecto/decisiones.md`; esta bitácora queda para la maqueta.
+
+## 2026-12-30 — Maqueta y producto, por separado (Matías)
+- Este repositorio queda solo para la maqueta de arraigIA. La documentación y la propuesta aprobada de Mesa de Ocaña pasaron a `anunzi/tad-mesa-ocana`, que tiene su propia sesión. Las rutas `documentacion/…` y `docs/propuesta-mvp-ocana.md` citadas más arriba están ahora allí.
