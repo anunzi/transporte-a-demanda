@@ -23,7 +23,7 @@
 </head>
 <body class="mob-body" data-module="compartido" data-page="compartido-viaje">
 <main class="mob-stage">
-  <div class="c-phone-frame" data-accent="compartido">
+  <div class="c-phone-frame cc-app cc-app--mapa" data-accent="compartido">
     <div class="c-phone-frame__screen">
       <span class="c-phone-frame__notch" aria-hidden="true"></span>
       <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
@@ -34,11 +34,13 @@
       <div class="c-phone-frame__content">
         <div class="app-content cc-pila">
           <div class="c-map cc-mapa" id="mapa" role="region" aria-label="Recorrido aproximado"><div class="c-map__canvas"></div><div class="c-map__fallback">Mapa no disponible</div></div>
-          <div class="cc-fila"><div class="cc-fila__texto"><strong data-cuando></strong><span class="u-small u-muted" data-dias></span></div><span data-estado aria-live="polite"></span></div>
+          <div class="cc-hoja cc-pila">
+          <div class="cc-fila cc-titular"><div class="cc-fila__texto"><strong data-cuando></strong><span class="u-small u-muted" data-dias></span></div><span data-estado aria-live="polite"></span></div>
           <div class="c-card"><div class="cc-cuerpo"><div class="cc-fila" data-persona></div><ul class="cc-datos" data-detalles></ul></div></div>
           <section class="c-card" aria-labelledby="t-rec"><div class="cc-cuerpo"><h2 class="app-section__title" id="t-rec">Recorrido</h2><ol class="c-timeline" data-recorrido></ol></div></section>
           <section class="c-card" aria-labelledby="t-precio"><div class="cc-cuerpo"><h2 class="app-section__title" id="t-precio" data-precio-titulo></h2><div data-precio></div><p class="u-small u-muted" data-reglas></p></div></section>
-          <div class="cc-pila" style="padding-bottom:var(--sp-4)" data-acciones></div>
+          <div class="cc-pila" data-acciones></div>
+          </div>
         </div>
       </div>
       <nav class="app-tabbar" aria-label="Menú de la app">

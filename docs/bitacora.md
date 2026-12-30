@@ -98,3 +98,6 @@
 ## 2026-12-30 — Coche compartido: enlace único para presentar (Matías)
 - `coche-compartido/index.html` pasa a ser la portada de un recorrido guiado: chat, crear cuenta, aplicación y panel. Sin la marca arraigIA en ninguna de sus pantallas.
 - Panel propio para el recorrido (`coche-compartido/panel.html`), con el mismo contenido que el de la plataforma.
+
+## 2026-12-30 — Coche compartido: aspecto más moderno (Matías)
+- Jerarquía visual, cuadrícula de 8 puntos, escala tipográfica, imagen a pantalla completa y vidrio en capas, con la condición de que siga siendo accesible. Detalle en `docs/coche-compartido.md`.

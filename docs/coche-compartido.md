@@ -22,3 +22,10 @@ Pedido de Guillermo, transmitido por Matías el 2026-12-30. Es un complemento de
 - **Solo entre mujeres**: quien la activa ve solo a mujeres verificadas y solo ellas la ven. Se acredita con la verificación del perfil (Matías, 2026-12-30).
 - **Nombre**: en pantalla se llama «Coche compartido».
 - **Documentos de identidad**: antes del producto real hay que definir quién los revisa, cuánto tiempo se guardan y la base legal para tratarlos.
+
+## Aspecto visual (Matías, 2026-12-30)
+- **Cuadrícula de 8 puntos** (4 solo como medio paso) y **escala tipográfica** 12 · 14 · 16 · 20 · 24 · 32 · 40 · 56. Están en `css/tokens.css` y valen solo para las páginas de coche compartido.
+- **Jerarquía**: un dato protagonista y, donde hay una acción principal, un solo botón destacado; menos bordes. En «Detalle del viaje» y «Viaje en curso» el mapa llena la parte de arriba y los datos van en una hoja encima.
+- **Imagen a pantalla completa** en la portada y en Inicio: `assets/compartido/amanecer.webp`. Es una ilustración propia, generada con `herramientas/paisaje_compartido.js` (sin derechos de terceros).
+- **Vidrio en capas** en tarjetas de Inicio, cabeceras y pestañas. La opacidad está calculada para que el texto llegue a 4,5:1 con cualquier fondo, y `herramientas/contraste.py` lo comprueba. Con «reducir transparencia» o «más contraste» activados en el dispositivo, o sin desenfoque en el navegador, los fondos pasan a ser lisos.
+- El chat no lleva pestañas abajo, para dejar sitio a la conversación.

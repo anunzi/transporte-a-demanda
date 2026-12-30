@@ -23,7 +23,7 @@
 </head>
 <body class="mob-body" data-module="compartido" data-page="compartido-en-curso">
 <main class="mob-stage">
-  <div class="c-phone-frame" data-accent="compartido">
+  <div class="c-phone-frame cc-app cc-app--mapa" data-accent="compartido">
     <div class="c-phone-frame__screen">
       <span class="c-phone-frame__notch" aria-hidden="true"></span>
       <div class="c-phone-frame__status" aria-hidden="true"><span data-hora-viaje></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
@@ -34,10 +34,13 @@
       <div class="c-phone-frame__content">
         <div class="app-content cc-pila">
           <div class="c-map cc-mapa" id="mapa" role="region" aria-label="Recorrido aproximado"><div class="c-map__canvas"></div><div class="c-map__fallback">Mapa no disponible</div></div>
-          <div class="c-card"><div class="cc-cuerpo"><div class="cc-fila" data-persona></div><div class="cc-fila"><strong data-fase aria-live="polite"></strong><span class="u-small u-muted" data-llegada></span></div>
-            <ol class="c-timeline" data-pasos></ol></div></div>
+          <div class="cc-hoja cc-pila">
+          <div class="cc-titular"><strong data-fase aria-live="polite"></strong><span class="u-small u-muted" data-llegada></span></div>
           <div class="cc-pila" data-accion></div>
-          <div class="cc-dos" style="padding-bottom:var(--sp-4)"><button class="c-btn c-btn--secondary cc-ajusta" type="button" data-toast="Tu contacto de confianza puede seguir el recorrido hasta que llegues." data-toast-title="Viaje compartido"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg> Compartir viaje</button><a class="c-btn c-btn--secondary cc-ajusta" href="ayuda.html#seguridad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg> Ayuda urgente</a></div>
+          <div class="c-card"><div class="cc-cuerpo"><div class="cc-fila" data-persona></div>
+            <ol class="c-timeline" data-pasos></ol></div></div>
+          <div class="cc-dos"><button class="c-btn c-btn--secondary cc-ajusta" type="button" data-toast="Tu contacto de confianza puede seguir el recorrido hasta que llegues." data-toast-title="Viaje compartido"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg> Compartir viaje</button><a class="c-btn c-btn--secondary cc-ajusta" href="ayuda.html#seguridad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg> Ayuda urgente</a></div>
+          </div>
         </div>
       </div>
       

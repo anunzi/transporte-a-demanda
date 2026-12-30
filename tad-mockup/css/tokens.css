@@ -54,6 +54,12 @@
   --on-dark-active: rgb(255 255 255 / 0.14);
   --on-dark-line: rgb(255 255 255 / 0.16);
 
+  /* Vidrio (coche compartido). La opacidad está calculada para que el texto pase AA con
+     cualquier imagen detrás; lo comprueba herramientas/contraste.py. */
+  --glass-light: rgb(255 255 255 / 0.88);
+  --glass-dark: rgb(20 32 43 / 0.72);
+  --glass-line: rgb(255 255 255 / 0.24);
+
   /* ---------- Semánticos ---------- */
   --color-primary: var(--tad-blue-700);
   --color-primary-hover: var(--tad-blue-900);
@@ -267,3 +273,27 @@ body[data-module="bi"] {
 [data-accent="flota"] { --accent: var(--tad-teal-700); --on-accent: var(--surface); --accent-soft: var(--tad-teal-100); --accent-text: var(--tad-teal-800); }
 [data-accent="economica"] { --accent: var(--tad-yellow-500); --on-accent: var(--ink-900); --accent-soft: var(--tad-yellow-100); --accent-text: var(--tad-yellow-800); }
 [data-accent="bi"] { --accent: var(--tad-purple-600); --on-accent: var(--surface); --accent-soft: var(--tad-purple-100); --accent-text: var(--tad-purple-800); }
+
+/* Coche compartido: cuadrícula de 8 puntos (4 solo como medio paso) y escala tipográfica
+   12 · 14 · 16 · 20 · 24 · 32 · 40 · 56. Se redefinen los mismos tokens, así que los
+   componentes comunes la siguen sin tocarlos. */
+body[data-page^="compartido-"] {
+  --sp-3: 16px;
+  --sp-5: 24px;
+  --sp-7: 32px;
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --control-h-sm: 32px;
+  --control-h-lg: 56px;
+  --touch-min: 48px;
+  --avatar-sm: 32px;
+  --avatar: 40px;
+  --statusbar-h: 48px;
+  --fs-18: 1.25rem;
+  --fs-22: 1.5rem;
+  --fs-28: 2rem;
+  --fs-36: 2.5rem;
+  --fs-56: 3.5rem;
+  --shadow-1: 0 1px 2px rgb(20 32 43 / 0.04), 0 4px 16px rgb(20 32 43 / 0.06);
+}

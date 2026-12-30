@@ -101,7 +101,7 @@
         L.marker(p.coord, { icon: L.divIcon({ className: "", html: '<span class="c-map-stop c-map-stop--' + (si ? "fija c-map-stop--resaltada" : "intercambiador") + '"></span>', iconSize: [tam, tam], iconAnchor: [tam / 2, tam / 2] }), title: p.nombre, alt: p.nombre, keyboard: false })
           .addTo(m.leaflet).bindTooltip(h(p.nombre), { className: "c-map-tooltip", direction: "top", offset: [0, -tam / 2], permanent: si });
       });
-      m.leaflet.fitBounds(ruta.getBounds(), { padding: [34, 34] });
+      m.leaflet.fitBounds(ruta.getBounds(), { paddingTopLeft: [48, 160], paddingBottomRight: [48, 72] });
       return m;
     }
   };

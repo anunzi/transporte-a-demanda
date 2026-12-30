@@ -116,6 +116,22 @@ PAREJAS = [
 ]
 
 
+# Vidrio: (uso, texto, token del vidrio). Se mide con blanco y con negro detrás y vale el peor.
+VIDRIOS = [
+    ("Vidrio claro: texto", "--ink-900", "--glass-light"),
+    ("Vidrio claro: texto secundario", "--ink-600", "--glass-light"),
+    ("Vidrio claro: enlace y pestaña activa", "--tad-teal-800", "--glass-light"),
+    ("Vidrio oscuro: texto", "--surface", "--glass-dark"),
+    ("Vidrio oscuro: texto secundario", "--ink-100", "--glass-dark"),
+]
+
+
+def sobre(vidrio, fondo):
+    """Color que resulta de poner un vidrio «rgb(r g b / a)» encima de un fondo gris (0-255)."""
+    r, g, b, a = map(float, re.fullmatch(r"rgb\((\d+) (\d+) (\d+) / ([\d.]+)\)", vidrio.strip()).groups())
+    return "#" + "".join(f"{round(c * a + fondo * (1 - a)):02x}" for c in (r, g, b))
+
+
 def leer_tokens():
     css = re.sub(r"/\*.*?\*/", "", TOKENS.read_text(encoding="utf-8"), flags=re.S)
     raiz = re.search(r":root\s*\{(.*?)\n\}", css, re.S).group(1)
@@ -158,6 +174,9 @@ def main():
     for uso, fg, bg, minimo in PAREJAS:
         cf, cb = resolver(f"var({fg})", {}, base), resolver(f"var({bg})", {}, base)
         filas.append((uso, fg, bg, contraste(cf, cb), minimo))
+    for uso, fg, vidrio in VIDRIOS:
+        texto = resolver(f"var({fg})", {}, base)
+        filas.append((uso + " (peor fondo posible)", fg, vidrio, min(contraste(texto, sobre(base[vidrio], n)) for n in (0, 255)), TEXTO))
     for nombre, decl in modulos.items():
         filas.append((f"Módulo {nombre}: cabecera y menú activo", "--on-accent", "--accent",
                       contraste(resolver(decl["--on-accent"], decl, base), resolver(decl["--accent"], decl, base)), TEXTO))

@@ -20,7 +20,7 @@
 </head>
 <body class="mob-body" data-module="compartido" data-page="compartido-actividad">
 <main class="mob-stage">
-  <div class="c-phone-frame" data-accent="compartido">
+  <div class="c-phone-frame cc-app" data-accent="compartido">
     <div class="c-phone-frame__screen">
       <span class="c-phone-frame__notch" aria-hidden="true"></span>
       <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var mov = hechos.map(D.movimiento);
   var suma = function (fn) { return Math.abs(mov.filter(fn).reduce(function (s, n) { return s + n; }, 0)); };
   $("[data-resumen]").innerHTML = [["Viajes en abril", hechos.length], ["Km compartidos", hechos.reduce(function (s, v) { return s + (v.kmPasajeros ? Math.max.apply(null, v.kmPasajeros) : v.km); }, 0)], ["Cargos", f.euros(suma(function (n) { return n < 0; }))], ["Abonos", f.euros(suma(function (n) { return n > 0; }))]]
-    .map(function (x) { return '<div class="c-kpi" style="padding:var(--sp-3) var(--sp-4)"><span class="c-kpi__label">' + x[0] + '</span><span class="c-kpi__value" style="font-size:var(--fs-22)">' + x[1] + "</span></div>"; }).join("");
+    .map(function (x) { return '<div class="c-kpi" style="padding:var(--sp-4)"><span class="c-kpi__label">' + x[0] + '</span><span class="c-kpi__value" style="font-size:var(--fs-22)">' + x[1] + "</span></div>"; }).join("");
   function signo(n) { return n ? (n < 0 ? "−" : "+") + f.euros(Math.abs(n)) : f.euros(0); }
   $("[data-viajes]").innerHTML = l.map(function (v) {
     var ok = v.estado === "Realizado", origen = v.sentido === "Ida" ? t.origen : t.destino, destino = v.sentido === "Ida" ? t.destino : t.origen;

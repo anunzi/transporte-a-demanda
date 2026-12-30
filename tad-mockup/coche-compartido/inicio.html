@@ -20,7 +20,7 @@
 </head>
 <body class="mob-body" data-module="compartido" data-page="compartido-inicio">
 <main class="mob-stage">
-  <div class="c-phone-frame" data-accent="compartido">
+  <div class="c-phone-frame cc-app cc-app--imagen" data-accent="compartido">
     <div class="c-phone-frame__screen">
       <span class="c-phone-frame__notch" aria-hidden="true"></span>
       <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
@@ -31,17 +31,17 @@
       </header>
       <div class="c-phone-frame__content">
         <div class="app-content cc-pila">
-          <div><h2 style="margin:0 0 var(--sp-1);font-size:var(--fs-28)" data-saludo></h2><p class="u-muted" style="margin:0" data-fecha></p></div>
-          <div class="cc-selector" role="group" aria-label="Cómo viajas"><button type="button" data-rol="pasajera">Viajo como pasajera</button><button type="button" data-rol="conductora">Conduzco yo</button></div>
-          <section class="cc-pila" aria-labelledby="t-prox"><h2 class="app-section__title" style="margin:0" id="t-prox" data-prox-titulo></h2><div class="c-card" data-prox></div></section>
-          <section class="cc-pila" aria-labelledby="t-semana">
-            <div class="cc-fila"><h2 class="app-section__title" style="margin:0" id="t-semana">Tu semana</h2><a href="trayecto.html">Cambiar</a></div>
-            <div class="c-card"><ul class="c-list" data-semana></ul></div>
+          <div class="cc-saludo"><p data-fecha></p><h2 data-saludo></h2></div>
+          <div class="cc-selector cc-selector--vidrio" role="group" aria-label="Cómo viajas"><button type="button" data-rol="pasajera">Viajo como pasajera</button><button type="button" data-rol="conductora">Conduzco yo</button></div>
+          <section class="cc-vidrio cc-vidrio--oscuro" aria-labelledby="t-prox"><h2 class="u-visually-hidden" id="t-prox" data-prox-titulo></h2><div data-prox></div></section>
+          <section class="cc-vidrio" aria-labelledby="t-semana">
+            <div class="cc-fila cc-vidrio__titulo"><h2 id="t-semana">Tu semana</h2><a href="trayecto.html">Cambiar</a></div>
+            <ul class="c-list" data-semana></ul>
           </section>
-          <section class="cc-pila" aria-label="Atajos" style="padding-bottom:var(--sp-4)">
+          <section aria-label="Atajos">
             <div class="cc-dos">
-              <a class="c-btn c-btn--secondary cc-ajusta cc-atajo" href="companeros.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg> Buscar compañeros</a>
-              <a class="c-btn c-btn--secondary cc-ajusta cc-atajo" href="solicitudes.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15.5 4.5 19 8l-3.5 3.5M20 16H5M8.5 12.5 5 16l3.5 3.5"/></svg> Mis solicitudes</a>
+              <a class="c-btn cc-ajusta cc-atajo" href="companeros.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg> Buscar compañeros</a>
+              <a class="c-btn cc-ajusta cc-atajo" href="solicitudes.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15.5 4.5 19 8l-3.5 3.5M20 16H5M8.5 12.5 5 16l3.5 3.5"/></svg> Mis solicitudes</a>
             </div>
           </section>
         </div>
@@ -76,8 +76,8 @@ document.addEventListener("DOMContentLoaded", function () {
         : '<div class="cc-cuerpo"><div class="cc-fila">' + CC.estado("Confirmado") + '<span class="u-small u-muted">Hoy · vuelta a casa</span></div>' +
           '<p><span class="cc-hora">' + D.enCurso.salida + '</span></p><p>' + h(D.lugar(t.destino).nombre) + " → " + h(D.lugar(t.origen).nombre) + "</p>" +
           '<div class="cc-fila cc-fila--inicio">' + CC.avatar("cc2") + '<span class="cc-fila__texto"><strong>' + h(c.nombre) + '</strong><span class="u-small u-muted">' + h(c.coche.modelo) + " · " + c.coche.matricula + "</span></span></div>" +
-          '<div class="cc-dos"><a class="c-btn c-btn--secondary" href="viaje.html#cc2">Ver viaje</a><a class="c-btn c-btn--secondary" href="chat.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg> Mensajes</a></div>' +
-          '<a class="c-btn c-btn--primary c-btn--block" href="en-curso.html">Empezar el viaje</a></div>';
+          '<a class="c-btn c-btn--primary c-btn--lg c-btn--block" href="en-curso.html">Empezar el viaje</a>' +
+          '<div class="cc-dos"><a class="c-btn c-btn--ghost" href="viaje.html#cc2">Ver viaje</a><a class="c-btn c-btn--ghost" href="chat.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg> Mensajes</a></div></div>';
     } else {
       var m = D.miCoche;
       var dentro = m.aceptados.concat(m.pendientes).filter(function (id) { return CC.solicitud(id) === "Aceptada"; });
@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
         h(D.lugar(t.origen).nombre) + " → " + h(D.lugar(t.destino).nombre) + "</p>" +
         (dentro.length ? '<div class="cc-fila cc-fila--inicio">' + dentro.map(function (id) { return CC.avatar(id); }).join("") + '<span class="cc-fila__texto"><strong>' + h(CC.lista(dentro)) + '</strong><span class="u-small u-muted">' + dentro.length + " de " + yo.coche.plazas + " plazas ocupadas</span></span></div>" : "<p>Todavía viajas sin pasajeros.</p>") +
         (esperan.length ? '<div class="c-alert c-alert--warning"><div class="c-alert__body"><strong class="c-alert__title">' + h(CC.lista(esperan)) + " quiere viajar contigo</strong>Responde a su solicitud.</div></div>" : "") +
-        '<a class="c-btn c-btn--primary c-btn--block" href="solicitudes.html#coche">Organizar mi coche</a></div>';
+        '<a class="c-btn c-btn--primary c-btn--lg c-btn--block" href="solicitudes.html#coche">Organizar mi coche</a></div>';
     }
   }
   todos("[data-rol]").forEach(function (b) { b.addEventListener("click", function () { CC.guardar("rol", b.getAttribute("data-rol")); proximo(); }); });
