@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Presentación · Coche compartido · arraigIA</title>
+<title>Coche compartido</title>
+<meta name="description" content="Recorrido por la aplicación en cuatro pasos.">
+<meta property="og:title" content="Coche compartido">
+<meta property="og:description" content="Recorrido por la aplicación en cuatro pasos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/components.css">
-<link rel="stylesheet" href="../css/layout-public.css">
+<link rel="stylesheet" href="../css/layout-mobile.css">
 <link rel="stylesheet" href="../css/layout-compartido.css">
 <script defer src="../js/data.js"></script>
 <script defer src="../js/datos/coche-compartido.js"></script>
@@ -18,36 +21,48 @@
 <script defer src="../js/nav.js"></script>
 <script defer src="../js/coche-compartido.js"></script>
 </head>
-<body class="pub-body" data-module="compartido" data-page="compartido-index">
-<a class="c-skip-link" href="#contenido">Saltar al contenido</a>
-<header class="pub-header"><div class="pub-wrap pub-header__inner">
-  <a class="pub-header__brand" href="../index.html" aria-label="arraigIA, inicio"><img class="pub-header__logo" src="../assets/logo-arraigia-horizontal.png" alt=""></a>
-  <nav class="pub-nav" aria-label="Menú principal"><ul class="pub-nav__list"><li><a class="pub-nav__link" href="#como-funciona">Cómo funciona</a></li><li><a class="pub-nav__link" href="#confianza">Viajar con confianza</a></li></ul></nav>
-  <a class="c-btn c-btn--secondary pub-header__account" href="inicio.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg> Entrar</a>
-</div></header>
-<main class="pub-main" id="contenido"><div class="pub-wrap" style="display:grid;gap:var(--sp-12)">
-  <section aria-labelledby="t-1">
-    <h1 class="pub-title" id="t-1">Comparte coche para ir a trabajar o a estudiar</h1>
-    <p class="pub-lead">Encuentra a personas de la comarca que hacen tu mismo recorrido a la misma hora, y reparte los gastos del viaje.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-6)"><a class="c-btn c-btn--primary c-btn--lg" href="registro.html">Crear cuenta</a><a class="c-btn c-btn--secondary c-btn--lg" href="inicio.html">Ver la app</a><a class="c-btn c-btn--secondary c-btn--lg" href="chat.html">Ver el chat</a></div>
+<body class="cc-portada" data-module="compartido" data-page="compartido-index">
+<main class="cc-portada__main" id="contenido">
+  <section class="cc-portada__texto">
+    <span class="cc-portada__icono" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5v-4l2-5.2A2 2 0 0 1 7.9 6h8.2a2 2 0 0 1 1.9 1.3l2 5.2v4"/><path d="M4 12.5h16M4 16.5h16V19h-3v-2.5M4 16.5V19h3v-2.5M7.5 14.5h.1M16.4 14.5h.1"/></svg></span>
+    <h1>Coche compartido</h1>
+    <p class="cc-portada__lema">Una aplicación para compartir los trayectos de cada día.</p>
+    <a class="c-btn c-btn--primary c-btn--lg" href="chat.html">Empezar el recorrido</a>
+    <ol class="cc-pasos">
+      <li><a href="chat.html"><span class="cc-pasos__n" aria-hidden="true">1</span><span><strong>El chat</strong><small>Conductor y viajera se ponen de acuerdo</small></span></a></li>
+      <li><a href="registro.html"><span class="cc-pasos__n" aria-hidden="true">2</span><span><strong>Crear cuenta</strong><small>Alta y verificación del perfil</small></span></a></li>
+      <li><a href="inicio.html"><span class="cc-pasos__n" aria-hidden="true">3</span><span><strong>La aplicación</strong><small>Trayectos, compañeros, precios y viajes</small></span></a></li>
+      <li><a href="panel.html"><span class="cc-pasos__n" aria-hidden="true">4</span><span><strong>El panel</strong><small>Lo que ve la administración</small></span></a></li>
+    </ol>
+    <p class="u-small u-muted">Demostración con personas e importes de ejemplo.</p>
   </section>
-  <section aria-labelledby="t-3" id="como-funciona">
-    <h2 id="t-3">Cómo funciona</h2>
-    <div class="pub-grid pub-grid--3">
-      <a class="c-card c-card--link" href="trayecto.html"><div class="c-card__body"><h3>1. Cuenta tu trayecto</h3><p class="u-muted" style="margin:0">Origen, destino, horario y días. Se repite cada semana y puedes cambiar un día suelto.</p></div></a>
-      <a class="c-card c-card--link" href="companeros.html"><div class="c-card__body"><h3>2. Elige compañeros</h3><p class="u-muted" style="margin:0">Ves la compatibilidad, el desvío y el precio antes de confirmar.</p></div></a>
-      <a class="c-card c-card--link" href="en-curso.html"><div class="c-card__body"><h3>3. Viaja</h3><p class="u-muted" style="margin:0">Conductor y pasajero confirman el viaje. Queda registrado con su cargo o su abono.</p></div></a>
-    </div>
-  </section>
-  <section aria-labelledby="t-4" id="confianza">
-    <h2 id="t-4">Viajar con confianza</h2>
-    <div class="pub-grid pub-grid--3">
-      <div class="c-card"><div class="c-card__body"><h3>Perfiles verificados</h3><p class="u-muted" style="margin:0">Con documento de identidad y foto. Nadie tiene que dar su número: se habla por el chat.</p></div></div>
-      <div class="c-card"><div class="c-card__body"><h3>Opción solo entre mujeres</h3><p class="u-muted" style="margin:0">Para mujeres con el perfil verificado, que solo quieren viajar con otras mujeres.</p></div></div>
-      <div class="c-card"><div class="c-card__body"><h3>Ayuda en cada viaje</h3><p class="u-muted" style="margin:0">Un canal para comunicar incidencias de uso o de seguridad.</p></div></div>
-    </div>
-  </section>
-</div></main>
-<footer class="pub-footer"><div class="pub-wrap"><div class="pub-footer__legal" style="border-top:0"><span>arraigIA · Maqueta de demostración con datos ficticios. Precios e incentivos de ejemplo.</span><ul class="pub-footer__links"><li><a href="../admin/coche-compartido.html">Panel de la administración</a></li><li><a href="../login.html">Cambiar de perfil</a></li></ul></div></div></footer>
+  <div class="cc-portada__moviles" aria-hidden="true">
+    <div class="c-phone-frame" data-mini="cc1"><div class="c-phone-frame__screen">
+        <span class="c-phone-frame__notch" aria-hidden="true"></span>
+      <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
+        <header class="app-bar"><div class="cc-nombre"><span data-titulo></span></div></header>
+        <div class="c-phone-frame__content"><div class="app-content"><ol class="cc-chat" data-chat></ol></div></div>
+      </div></div>
+    <div class="c-phone-frame cc-oscuro" data-mini="cc2"><div class="c-phone-frame__screen">
+        <span class="c-phone-frame__notch" aria-hidden="true"></span>
+      <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
+        <header class="app-bar"><div class="cc-nombre"><span data-titulo></span></div></header>
+        <div class="c-phone-frame__content"><div class="app-content"><ol class="cc-chat" data-chat></ol></div></div>
+      </div></div>
+  </div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var D = TAD.compartido, h = TAD.fmt.html, ch = D.chat;
+  CC.empezar();
+  CC.todos("[data-mini]").forEach(function (m) {
+    var yo = m.getAttribute("data-mini");
+    m.querySelector("[data-titulo]").textContent = CC.lista([ch.conductor].concat(ch.pasajeros).filter(function (x) { return x !== yo; }));
+    m.querySelector("[data-chat]").innerHTML = ch.mensajes.map(function (x) {
+      return "<li" + (x.de === yo ? ' class="es-mio"' : "") + '><span class="cc-chat__quien">' + (x.de === yo ? "Tú" : h(D.nombreCorto(x.de))) + " · " + x.hora + '</span><span class="cc-chat__globo">' + h(x.texto) + "</span></li>";
+    }).join("");
+  });
+});
+</script>
 </body>
 </html>

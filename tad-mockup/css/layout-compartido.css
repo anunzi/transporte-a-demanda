@@ -101,14 +101,6 @@ body[data-module="compartido"] .c-stepper__step { font-size: var(--fs-12); }
   .cc-escena figure:not(.is-visible) { display: none; }
 }
 
-/* Página de presentación */
-.cc-compara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
-.cc-compara .c-card { padding: var(--sp-6); border-top: var(--accent-bar) solid var(--accent); }
-.cc-compara dl { display: grid; gap: var(--sp-3); margin: var(--sp-4) 0; }
-.cc-compara dt { font-size: var(--fs-14); color: var(--color-text-muted); }
-.cc-compara dd { margin: 0; font-weight: var(--fw-medium); }
-@media (max-width: 720px) { .cc-compara { grid-template-columns: minmax(0, 1fr); } }
-
 /* Chat: el móvil del conductor va en oscuro para distinguirlo del de la viajera */
 .cc-movil { margin: 0; font-size: var(--fs-18); font-weight: var(--fw-semibold); }
 .cc-oscuro {
@@ -143,3 +135,59 @@ body[data-module="compartido"] .cc-oscuro .c-btn--ghost:hover { background: var(
 .cc-foto strong, .cc-foto small { display: block; }
 .cc-foto small { color: var(--color-text-muted); }
 .cc-foto[aria-pressed="true"] { border-style: solid; border-color: var(--tad-teal-700); background: var(--tad-teal-100); }
+
+/* Portada del recorrido: un título, un botón y los cuatro pasos */
+.cc-portada { background: var(--surface); font-size: var(--fs-16); }
+.cc-portada__main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: stretch; min-height: 100vh; }
+.cc-portada__texto { align-self: center; justify-self: end; width: 100%; max-width: 520px; padding: var(--sp-8) var(--sp-10); }
+.cc-portada__icono { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: var(--r-lg); background: var(--tad-teal-700); color: var(--surface); }
+.cc-portada__icono .c-icon { width: 32px; height: 32px; }
+.cc-portada h1 { margin: var(--sp-5) 0 var(--sp-3); font-size: calc(var(--fs-36) * 1.3); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-text); }
+.cc-portada__lema { margin: 0 0 var(--sp-6); font-size: var(--fs-18); color: var(--color-text-muted); }
+.cc-pasos { display: grid; margin: var(--sp-8) 0 var(--sp-5); padding: 0; list-style: none; border-top: var(--bw) solid var(--color-border); }
+.cc-pasos li { border-bottom: var(--bw) solid var(--color-border); }
+.cc-pasos a { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3) var(--sp-2); color: inherit; text-decoration: none; }
+.cc-pasos a:hover { background: var(--tad-teal-100); }
+.cc-pasos strong, .cc-pasos small { display: block; }
+.cc-pasos small { font-size: var(--fs-14); color: var(--color-text-muted); }
+.cc-pasos__n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--r-pill); background: var(--tad-teal-100); color: var(--tad-teal-800); font-weight: var(--fw-bold); }
+.cc-portada__moviles { display: flex; align-items: center; justify-content: center; gap: var(--sp-6); overflow: hidden; background: var(--tad-teal-700); pointer-events: none; }
+.cc-portada__moviles .c-phone-frame { zoom: 0.66; }
+.cc-portada__moviles .c-phone-frame:first-child { transform: translateY(-32px); }
+.cc-portada__moviles .c-phone-frame:last-child { transform: translateY(32px); }
+.cc-portada__moviles .c-phone-frame__content { overflow: hidden; }
+@media (max-width: 1180px) { .cc-portada__moviles .c-phone-frame { zoom: 0.52; } }
+@media (max-width: 860px) {
+  .cc-portada__main { grid-template-columns: minmax(0, 1fr); }
+  .cc-portada__texto { justify-self: center; padding: var(--sp-8) var(--sp-5); }
+  .cc-portada__moviles { padding: var(--sp-10) var(--sp-4); gap: var(--sp-4); }
+  .cc-portada__moviles .c-phone-frame { zoom: 0.4; }
+}
+
+/* Barra del recorrido, encima de cada pantalla */
+.cc-guia { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); padding: var(--sp-3) var(--sp-6); border-bottom: var(--bw) solid var(--color-border); background: var(--surface); font-size: var(--fs-14); }
+.cc-guia__inicio { font-weight: var(--fw-bold); color: var(--tad-teal-800); text-decoration: none; }
+.cc-guia ol { display: flex; flex: 1; justify-content: center; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
+.cc-guia li a { display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-pill); color: var(--ink-700); font-weight: var(--fw-medium); text-decoration: none; }
+.cc-guia li a:hover { background: var(--ink-100); }
+.cc-guia li span { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--r-pill); background: var(--ink-100); font-size: var(--fs-12); font-weight: var(--fw-bold); }
+.cc-guia li a[aria-current] { background: var(--tad-teal-100); color: var(--tad-teal-800); }
+.cc-guia li a[aria-current] span { background: var(--tad-teal-700); color: var(--surface); }
+.cc-guia p { order: 5; flex-basis: 100%; margin: 0; text-align: center; color: var(--color-text-muted); }
+.cc-guia p strong { display: none; color: var(--color-text); }
+body[data-module="compartido"] .mob-stage { justify-content: flex-start; min-height: 0; padding-top: var(--sp-5); }
+@media (max-width: 860px) {
+  .cc-guia { flex-wrap: nowrap; padding: var(--sp-2) var(--sp-4); gap: var(--sp-3); }
+  .cc-guia ol, .cc-guia__inicio { display: none; }
+  .cc-guia p { order: 0; flex: 1; font-size: 0; text-align: left; }
+  .cc-guia p strong { display: block; font-size: var(--fs-14); }
+}
+
+/* Panel dentro del recorrido, sin el menú de la plataforma */
+.cc-panel { background: var(--surface-alt); }
+.cc-panel__main { max-width: var(--content-max); margin: 0 auto; padding: var(--sp-6) var(--sp-5) var(--sp-12); }
+.cc-panel__cabecera { margin-bottom: var(--sp-5); }
+.cc-panel__cabecera h1 { margin: var(--sp-1) 0 0; }
+.cc-marca { display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-semibold); color: var(--tad-teal-800); }
+.cc-panel .c-table { min-width: 640px; }
+@media (max-width: 860px) { .cc-panel .bo-grid--2 { grid-template-columns: minmax(0, 1fr); } }

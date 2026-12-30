@@ -94,3 +94,7 @@
 - Nueva pantalla de verificación del perfil, que habilita la opción solo entre mujeres.
 - Nuevo panel de la administración: `admin/coche-compartido.html`.
 - Se quita del coche compartido todo lo que llevaba al transporte a demanda: son públicos distintos. Matías aclara que el transporte a demanda será gratuito y con carga social; la maqueta de ese servicio todavía muestra tarifas y pagos (pendiente de decidir).
+
+## 2026-12-30 — Coche compartido: enlace único para presentar (Matías)
+- `coche-compartido/index.html` pasa a ser la portada de un recorrido guiado: chat, crear cuenta, aplicación y panel. Sin la marca arraigIA en ninguna de sus pantallas.
+- Panel propio para el recorrido (`coche-compartido/panel.html`), con el mismo contenido que el de la plataforma.

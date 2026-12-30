@@ -48,9 +48,9 @@ Es un proyecto **aparte del panel de Anunzi**: no comparte código, base de dato
 - **«Acceder con Cl@ve»**: lleva el logo de Cl@ve. Es la única excepción a la regla de «sin logos reales».
 
 ## Coche compartido (2026-12-30, pedido de Guillermo a través de Matías)
-- App complementaria y separada del transporte a demanda, en `tad-mockup/coche-compartido/` (13 pantallas), con su panel de gestión en `tad-mockup/admin/coche-compartido.html`. Es una ampliación del inventario del brief, aprobada por Matías. Requisitos y decisiones en `docs/coche-compartido.md`.
+- App complementaria y separada del transporte a demanda, en `tad-mockup/coche-compartido/` (14 pantallas), con su panel de gestión en `tad-mockup/admin/coche-compartido.html`. Es una ampliación del inventario del brief, aprobada por Matías. Requisitos y decisiones en `docs/coche-compartido.md`.
 - Importes, porcentajes y plazos son de ejemplo hasta tener las reglas del AUF. No escribirlos en las pantallas: salen de `js/datos/coche-compartido.js`.
-- **Públicos distintos (Matías, 2026-12-30)**: dentro de la app de coche compartido no se ofrece ni se enlaza el transporte a demanda.
+- **Públicos distintos (Matías, 2026-12-30)**: dentro de la app de coche compartido no se ofrece ni se enlaza el transporte a demanda. Tampoco se muestra la marca arraigIA en `coche-compartido/`: su portada es el enlace que se envía para presentarla.
 
 ## Plan de trabajo
 - Plan general, orden de sesiones, reglas comunes y decisiones: `docs/plan.md`. **Leerlo siempre.**

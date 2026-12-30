@@ -74,7 +74,7 @@
       document.addEventListener("cc:perfil", pintar);
     },
     /** Alta nueva: se olvida lo tocado antes en la demostración. */
-    reiniciar: function () { memoria = {}; guardar("perfil", "sin"); },
+    reiniciar: function () { memoria = { paso: leer("paso", 0) }; guardar("perfil", "sin"); },
     ponerSolicitud: function (id, e) { guardar("sol-" + id, e); },
     /** Desglose de precio (pasajero) o de abono (conductora). */
     desglose: function (filas, totalTexto, total) {
@@ -114,6 +114,36 @@
       TADUI.toast("Ya puedes activar la opción de viajar solo entre mujeres.", { titulo: "Perfil verificado" });
     }, 4500);
   }
+  /** La portada empieza siempre un recorrido nuevo. */
+  CC.empezar = function () { memoria = {}; guardar("paso", 0); };
+
+  /* ---------- Recorrido guiado: barra con los cuatro pasos en todas las pantallas ---------- */
+  var PASOS = [
+    { nombre: "El chat", href: "chat.html", pista: "Pulsa «Reproducir la conversación» o escribe en cualquiera de los dos móviles." },
+    { nombre: "Crear cuenta", href: "registro.html", pista: "Crea la cuenta de Laura y verifica su perfil. Los datos ya están rellenos." },
+    { nombre: "La aplicación", href: "inicio.html", pista: "Cambia entre pasajera y conductora, busca compañeros y pide una plaza." },
+    { nombre: "El panel", href: "panel.html", pista: "Revisa un perfil en «Perfiles» y prueba otros importes en «Reglas e incentivos»." }
+  ];
+  function guia() {
+    var pag = (document.body.getAttribute("data-page") || "").replace("compartido-", "");
+    if (pag === "index") return;
+    var n = { registro: 2, verificacion: 2, panel: 4 }[pag] || 3;
+    // El chat es el paso 1, salvo cuando se abre desde dentro de la aplicación
+    if (pag === "chat" && leer("paso", 0) !== 3) n = 1;
+    guardar("paso", n);
+    var p = PASOS[n - 1], sig = PASOS[n], nav = document.createElement("nav");
+    nav.className = "cc-guia"; nav.setAttribute("aria-label", "Recorrido");
+    nav.innerHTML = '<a class="cc-guia__inicio" href="index.html">Coche compartido</a><ol>' + PASOS.map(function (x, i) {
+      return '<li><a href="' + x.href + '" data-paso-guia="' + (i + 1) + '"' + (i + 1 === n ? ' aria-current="step"' : "") + "><span>" + (i + 1) + "</span> " + x.nombre + "</a></li>";
+    }).join("") + '</ol><p><strong>Paso ' + n + " de " + PASOS.length + "<span> · " + p.nombre + "</span></strong> " + p.pista + "</p>" +
+      (sig ? '<a class="c-btn c-btn--primary" href="' + sig.href + '" data-paso-guia="' + (n + 1) + '">Siguiente: ' + sig.nombre.toLowerCase() + "</a>" : '<a class="c-btn c-btn--primary" href="index.html">Terminar</a>');
+    document.body.insertBefore(nav, document.body.firstChild);
+    nav.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-paso-guia]");
+      if (a) guardar("paso", Number(a.getAttribute("data-paso-guia")));
+    });
+  }
+  guia();
   if (CC.perfil() === "revision") esperarRevision();
   window.CC = CC;
 })();

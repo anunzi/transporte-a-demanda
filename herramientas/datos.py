@@ -219,7 +219,7 @@ def main():
     check(any(f.get("reserva") == D["meta"]["reservaReferencia"] for f in D["facturas"]), "Falta el recibo de la reserva de referencia.")
 
     # --- Pantallas ---
-    check(len(D["pantallas"]) == 44, f"Hay {len(D['pantallas'])} pantallas en la lista; el inventario tiene 44 (30 del brief y 14 de coche compartido).")
+    check(len(D["pantallas"]) == 45, f"Hay {len(D['pantallas'])} pantallas en la lista; el inventario tiene 45 (30 del brief y 15 de coche compartido).")
 
     # --- Coche compartido (módulo complementario) ---
     texto_cc = (DATA.parent / "datos" / "coche-compartido.js").read_text(encoding="utf-8")

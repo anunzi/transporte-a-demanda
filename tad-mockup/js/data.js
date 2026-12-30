@@ -2144,7 +2144,7 @@
       "grupo": "Análisis",
       "descripcion": "Generador de informes periódicos."
     },
-    {"id": "compartido-index", "archivo": "coche-compartido/index.html", "nombre": "Presentación", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Qué es el coche compartido y cómo complementa al transporte a demanda."},
+    {"id": "compartido-index", "archivo": "coche-compartido/index.html", "nombre": "Presentación", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Enlace para presentar: recorrido guiado en cuatro pasos."},
     {"id": "compartido-registro", "archivo": "coche-compartido/registro.html", "nombre": "Crear cuenta", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Alta con correo y teléfono verificados, y elección de papel."},
     {"id": "compartido-verificacion", "archivo": "coche-compartido/verificacion.html", "nombre": "Verificar mi perfil", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Documento y foto. Habilita la opción solo entre mujeres."},
     {"id": "compartido-inicio", "archivo": "coche-compartido/inicio.html", "nombre": "Inicio", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Próximo viaje y semana, como pasajera o como conductora."},
@@ -2156,7 +2156,8 @@
     {"id": "compartido-en-curso", "archivo": "coche-compartido/en-curso.html", "nombre": "Viaje en curso", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Confirmación de la subida y registro del viaje."},
     {"id": "compartido-actividad", "archivo": "coche-compartido/actividad.html", "nombre": "Actividad", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Historial de viajes, cargos y abonos."},
     {"id": "compartido-ayuda", "archivo": "coche-compartido/ayuda.html", "nombre": "Ayuda y seguridad", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Canal para comunicar incidencias de uso o seguridad."},
-    {"id": "compartido-perfil", "archivo": "coche-compartido/perfil.html", "nombre": "Mi perfil", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Cuenta, verificación, coche y privacidad."}
+    {"id": "compartido-perfil", "archivo": "coche-compartido/perfil.html", "nombre": "Mi perfil", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Cuenta, verificación, coche y privacidad."},
+    {"id": "compartido-panel", "archivo": "coche-compartido/panel.html", "nombre": "Panel de la administración", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "El panel de gestión, dentro del recorrido y sin la marca de la plataforma."}
   ]
 }/*DATOS-FIN*/;
 
