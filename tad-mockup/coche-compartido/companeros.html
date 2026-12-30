@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Compañeros · Coche compartido · arraigIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/layout-mobile.css">
+<link rel="stylesheet" href="../css/layout-compartido.css">
+<script defer src="../js/data.js"></script>
+<script defer src="../js/datos/coche-compartido.js"></script>
+<script defer src="../js/ui.js"></script>
+<script defer src="../js/nav.js"></script>
+<script defer src="../js/coche-compartido.js"></script>
+</head>
+<body class="mob-body" data-module="compartido" data-page="compartido-companeros">
+<a class="c-index-link c-index-link--floating" href="../login.html">← Cambiar de perfil</a>
+<main class="mob-stage">
+  <div class="c-phone-frame" data-accent="compartido">
+    <div class="c-phone-frame__screen">
+      <span class="c-phone-frame__notch" aria-hidden="true"></span>
+      <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
+      <header class="app-bar">
+        <a class="c-btn c-btn--ghost c-btn--icon app-bar__back" href="inicio.html" aria-label="Volver"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <h1 class="app-bar__title">Compañeros</h1>
+      </header>
+      <div class="c-phone-frame__content">
+        <div class="app-content cc-pila">
+          <div class="c-tabs" role="tablist" aria-label="Compañeros de viaje">
+            <button class="c-tabs__tab" type="button" role="tab" id="tab-c" aria-controls="p-compatibles" aria-selected="true">Compatibles</button>
+            <button class="c-tabs__tab" type="button" role="tab" id="tab-h" aria-controls="p-habituales" aria-selected="false">Habituales</button>
+          </div>
+          <section class="cc-pila" role="tabpanel" id="p-compatibles" aria-labelledby="tab-c">
+            <a class="c-card c-card--link" href="trayecto.html"><span class="cc-cuerpo cc-fila" style="display:flex"><span class="cc-fila__texto"><strong data-trayecto></strong><span class="u-small u-muted" data-horario></span></span><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span></span></a>
+            <div class="c-chip-group" role="group" aria-label="Filtrar"><button class="c-chip" type="button" data-tipo="todos">Todos</button><button class="c-chip" type="button" data-tipo="conducen">Ofrecen plaza</button><button class="c-chip" type="button" data-tipo="buscan">Buscan plaza</button></div>
+            <label class="c-switch"><input type="checkbox" role="switch" data-mujeres> Solo entre mujeres</label>
+            <p class="u-small u-muted" style="margin:0" aria-live="polite" data-total></p>
+            <div class="cc-pila" data-lista></div>
+          </section>
+          <section class="cc-pila" role="tabpanel" id="p-habituales" aria-labelledby="tab-h" hidden>
+            <div class="cc-pila" data-habituales></div>
+            <div class="c-alert"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span><div class="c-alert__body"><strong class="c-alert__title">Guardar a alguien no registra viajes</strong>Solo cuentan los viajes que conductor y pasajero confirman mientras los hacen. No se pueden añadir después.</div></div>
+          </section>
+        </div>
+      </div>
+      <nav class="app-tabbar" aria-label="Menú de la app">
+        <a class="app-tabbar__tab" href="inicio.html" data-page="compartido-inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg><span>Inicio</span></a>
+        <a class="app-tabbar__tab" href="companeros.html" data-page="compartido-companeros"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Compañeros</span></a>
+        <a class="app-tabbar__tab" href="chat.html" data-page="compartido-chat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Mensajes</span></a>
+        <a class="app-tabbar__tab" href="actividad.html" data-page="compartido-actividad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Actividad</span></a>
+      </nav>
+      <span class="c-phone-frame__home" aria-hidden="true"></span>
+    </div>
+  </div>
+  <p class="mob-caption">App de coche compartido · Compañeros</p>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var D = TAD.compartido, f = TAD.fmt, h = f.html, $ = CC.$, todos = CC.todos, poner = CC.poner;
+  var t = D.trayecto, tipo = "todos";
+  poner("[data-trayecto]", D.lugar(t.origen).nombre + " → " + D.lugar(t.destino).nombre);
+  poner("[data-horario]", "Ida " + t.ida + " · Vuelta " + t.vuelta + " · ± " + t.flexMin + " min");
+  var sw = $("[data-mujeres]");
+  sw.checked = CC.leer("mujeres", false);
+
+  function tarjeta(c) {
+    var p = D.persona(c.persona), conduce = D.conduce(p), fav = CC.favoritos().indexOf(p.id) !== -1, e = CC.solicitud(p.id);
+    var libres = conduce ? p.coche.plazas - c.ocupadas : 0;
+    var dinero = conduce ? "Pagas " + f.euros(D.precio(c.km).paga) : "Aporta " + f.euros(D.precio(c.km).aportacion);
+    return '<article class="c-card"><div class="cc-cuerpo"><div class="cc-fila">' + CC.avatar(p.id) + '<span class="cc-fila__texto"><strong>' + h(p.nombre) + '</strong><span class="u-small u-muted">★ ' + f.numero(p.valoracion, 1) + " · " + p.viajes + " viajes</span></span>" +
+      '<button class="c-btn c-btn--ghost c-btn--icon cc-fav" type="button" data-fav="' + p.id + '" aria-pressed="' + fav + '" aria-label="' + h("Guardar a " + p.nombre + " en habituales") + '"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>' +
+      '<div class="cc-fila cc-fila--inicio" style="flex-wrap:wrap;gap:var(--sp-2)"><span class="cc-pct">' + f.porcentaje(c.pct) + ' compatible</span><span class="c-badge c-badge--neutral c-badge--plain">' + (conduce ? "Ofrece plaza" : "Busca plaza") + "</span>" +
+      (D.soloMujeres.indexOf(p.id) !== -1 ? '<span class="c-badge c-badge--info c-badge--plain">Solo entre mujeres</span>' : "") + (e ? CC.estado(e) : "") + "</div>" +
+      '<ul class="cc-datos"><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg> ' + c.salida + " y " + c.vuelta + '</li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg> ' + c.dias + '</li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.25"/><circle cx="18" cy="6" r="2.25"/><path d="M8.25 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.75"/></svg> ' + (c.desvioMin ? "Desvío de " + c.desvioMin + " min" : "Sin desvío") + "</li>" +
+      (conduce ? '<li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg> ' + libres + (libres === 1 ? " plaza libre" : " plazas libres") + "</li>" : "") + "</ul>" +
+      '<div class="cc-fila"><strong>' + dinero + '</strong><a class="c-btn c-btn--primary" href="viaje.html#' + p.id + '" aria-label="' + h("Ver el viaje con " + p.nombre) + '">Ver viaje</a></div></div></article>';
+  }
+  function pintar() {
+    var l = D.compatibles.filter(function (c) {
+      var p = D.persona(c.persona);
+      return (!sw.checked || p.genero === "mujer") &&
+        (tipo === "todos" || (tipo === "conducen") === D.conduce(p));
+    }).sort(function (a, b) { return b.pct - a.pct; });
+    todos("[data-tipo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tipo") === tipo)); });
+    poner("[data-total]", l.length === 1 ? "1 persona compatible" : l.length + " personas compatibles" + (l.length ? ", de más a menos" : ""));
+    $("[data-lista]").innerHTML = l.map(tarjeta).join("");
+    var fav = D.compatibles.filter(function (c) { return CC.favoritos().indexOf(c.persona) !== -1; });
+    $("[data-habituales]").innerHTML = fav.length ? fav.map(tarjeta).join("") : '<div class="c-empty-state"><p>Todavía no has guardado a nadie. Pulsa la estrella de una persona para tenerla a mano.</p></div>';
+  }
+  pintar();
+  todos("[data-tipo]").forEach(function (b) { b.addEventListener("click", function () { tipo = b.getAttribute("data-tipo"); pintar(); }); });
+  sw.addEventListener("change", function () {
+    CC.guardar("mujeres", sw.checked); pintar();
+    TADUI.toast(sw.checked ? "Solo verás a otras mujeres, y solo ellas te verán. Tus viajes confirmados no cambian." : "Vuelves a ver a todas las personas compatibles.", { titulo: sw.checked ? "Solo entre mujeres" : "Filtro desactivado" });
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-fav]");
+    if (!b) return;
+    var id = b.getAttribute("data-fav"), si = CC.alternarFavorito(id), panel = b.closest('[role="tabpanel"]');
+    pintar();
+    var otra = panel.querySelector('[data-fav="' + id + '"]'); if (otra) otra.focus();
+    TADUI.toast(si ? D.nombreCorto(id) + " está en tus habituales." : D.nombreCorto(id) + " ya no está en tus habituales.");
+  });
+  if (location.hash === "#habituales") $("#tab-h").click();
+});
+</script>
+</body>
+</html>

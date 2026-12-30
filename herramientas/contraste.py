@@ -36,6 +36,12 @@ PAREJAS = [
     ("Botón de peligro", "--surface", "--tad-red-600", TEXTO),
     ("Botón de peligro, ratón encima", "--surface", "--tad-red-800", TEXTO),
     ("Botón desactivado", "--color-disabled-text", "--color-disabled-bg", TEXTO),
+    # Coche compartido (verde azulado)
+    ("Coche compartido: botón principal", "--surface", "--tad-teal-700", TEXTO),
+    ("Coche compartido: cabecera y botón, ratón encima", "--surface", "--tad-teal-800", TEXTO),
+    ("Coche compartido: enlace sobre blanco", "--tad-teal-700", "--surface", TEXTO),
+    ("Coche compartido: enlace sobre fondo suave", "--tad-teal-700", "--surface-alt", TEXTO),
+    ("Coche compartido: texto sobre fondo verde azulado claro", "--tad-teal-800", "--tad-teal-100", TEXTO),
     # Formularios
     ("Mensaje de error de un campo", "--tad-red-800", "--surface", TEXTO),
     ("Texto de campo desactivado", "--color-disabled-text", "--color-disabled-bg", TEXTO),

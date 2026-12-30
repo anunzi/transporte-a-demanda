@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ayuda y seguridad · Coche compartido · arraigIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/layout-mobile.css">
+<link rel="stylesheet" href="../css/layout-compartido.css">
+<script defer src="../js/data.js"></script>
+<script defer src="../js/datos/coche-compartido.js"></script>
+<script defer src="../js/ui.js"></script>
+<script defer src="../js/nav.js"></script>
+<script defer src="../js/coche-compartido.js"></script>
+</head>
+<body class="mob-body" data-module="compartido" data-page="compartido-ayuda">
+<a class="c-index-link c-index-link--floating" href="../login.html">← Cambiar de perfil</a>
+<main class="mob-stage">
+  <div class="c-phone-frame" data-accent="compartido">
+    <div class="c-phone-frame__screen">
+      <span class="c-phone-frame__notch" aria-hidden="true"></span>
+      <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
+      <header class="app-bar">
+        <a class="c-btn c-btn--ghost c-btn--icon app-bar__back" href="inicio.html" aria-label="Volver"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <h1 class="app-bar__title">Ayuda y seguridad</h1>
+      </header>
+      <div class="c-phone-frame__content">
+        <div class="app-content cc-pila">
+          <div class="c-alert c-alert--danger"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.5 2.8 17.7A2 2 0 0 0 4.5 20.7h15a2 2 0 0 0 1.7-3L13.7 4.5a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.2v.1"/></svg></span><div class="c-alert__body"><strong class="c-alert__title">¿Estás en peligro?</strong>Llama al 112. Después, cuéntanoslo aquí.</div></div>
+          <form class="c-card" id="form-incidencia"><div class="cc-cuerpo">
+            <h2 style="margin:0;font-size:var(--fs-18)">Comunicar una incidencia</h2>
+            <div class="cc-selector" role="group" aria-label="Tipo de incidencia"><button type="button" data-tipo="uso">Uso</button><button type="button" data-tipo="seguridad">Seguridad</button></div>
+            <div class="c-field"><label class="c-field__label" for="que">¿Qué ha pasado?</label><select class="c-select" id="que"></select></div>
+            <div class="c-field"><label class="c-field__label" for="cual">Viaje</label><select class="c-select" id="cual"></select></div>
+            <div class="c-field"><label class="c-field__label" for="detalle">Cuéntanos más</label><textarea class="c-textarea" id="detalle" rows="3"></textarea></div>
+            <label class="c-checkbox" data-bloquear><input type="checkbox"> No quiero volver a viajar con esta persona</label>
+            <p class="u-small u-muted" data-nota></p>
+            <button class="c-btn c-btn--primary c-btn--block" type="submit">Enviar</button>
+          </div></form>
+          <section class="cc-pila" aria-labelledby="t-mias" style="padding-bottom:var(--sp-4)"><h2 class="app-section__title" style="margin:0" id="t-mias">Mis incidencias</h2><div class="c-card"><ul class="c-list" data-mias></ul></div></section>
+        </div>
+      </div>
+      <nav class="app-tabbar" aria-label="Menú de la app">
+        <a class="app-tabbar__tab" href="inicio.html" data-page="compartido-inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg><span>Inicio</span></a>
+        <a class="app-tabbar__tab" href="companeros.html" data-page="compartido-companeros"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Compañeros</span></a>
+        <a class="app-tabbar__tab" href="chat.html" data-page="compartido-chat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Mensajes</span></a>
+        <a class="app-tabbar__tab" href="actividad.html" data-page="compartido-actividad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Actividad</span></a>
+      </nav>
+      <span class="c-phone-frame__home" aria-hidden="true"></span>
+    </div>
+  </div>
+  <p class="mob-caption">App de coche compartido · Ayuda y seguridad</p>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var D = TAD.compartido, f = TAD.fmt, h = f.html, $ = CC.$, todos = CC.todos, poner = CC.poner;
+  var TIPOS = {
+    uso: { ops: ["No se presentó nadie", "Error en un cargo o abono", "Problema con la aplicación", "Cambio de recorrido sin avisar", "Otra cosa"], nota: "Respondemos en la aplicación.", titulo: "Uso de la aplicación" },
+    seguridad: { ops: ["Conducción peligrosa", "Comportamiento inadecuado", "El coche o la persona no coinciden", "Otra cosa"], nota: "La otra persona no sabrá quién lo ha comunicado. Una persona del equipo lo revisa con prioridad.", titulo: "Seguridad" }
+  };
+  var tipo = location.hash === "#seguridad" ? "seguridad" : "uso", lista = D.incidencias.slice();
+  function elegir(x) {
+    tipo = x;
+    todos("[data-tipo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tipo") === x)); });
+    $("#que").innerHTML = TIPOS[x].ops.map(function (o) { return "<option>" + h(o) + "</option>"; }).join("");
+    $("[data-bloquear]").hidden = x !== "seguridad";
+    poner("[data-nota]", TIPOS[x].nota);
+  }
+  elegir(tipo);
+  todos("[data-tipo]").forEach(function (b) { b.addEventListener("click", function () { elegir(b.getAttribute("data-tipo")); }); });
+  $("#cual").innerHTML = D.historial.map(function (v) { return "<option>" + h(f.fechaCorta(v.fecha) + " · " + v.sentido + " · " + CC.lista(v.con)) + "</option>"; }).join("") + "<option>No es sobre un viaje</option>";
+  function pintar() {
+    $("[data-mias]").innerHTML = lista.map(function (i) {
+      return '<li class="c-list__item"><div class="c-list__button" style="cursor:default;grid-template-columns:minmax(0,1fr) auto"><span><span class="c-list__title">' + h(i.texto) + '</span><span class="c-list__meta">' + i.id + " · " + h(i.tipo) + " · " + f.fechaCorta(i.fecha) + "</span></span>" + CC.estado(i.estado) + "</div></li>";
+    }).join("");
+  }
+  pintar();
+  $("#form-incidencia").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = "CCI-00" + (37 + lista.length);
+    lista.unshift({ id: n, fecha: TAD.fecha, tipo: TIPOS[tipo].titulo, texto: $("#que").value, estado: "Recibida" });
+    $("#detalle").value = ""; pintar();
+    TADUI.toast("Tu referencia es " + n + ". Puedes seguirla en esta pantalla.", { titulo: "Incidencia recibida" });
+  });
+});
+</script>
+</body>
+</html>

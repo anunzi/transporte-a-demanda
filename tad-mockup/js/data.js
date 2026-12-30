@@ -2142,7 +2142,19 @@
       "modulo": "bi",
       "grupo": "Análisis",
       "descripcion": "Generador de informes periódicos."
-    }
+    },
+    {"id": "compartido-index", "archivo": "coche-compartido/index.html", "nombre": "Presentación", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Qué es el coche compartido y cómo complementa al transporte a demanda."},
+    {"id": "compartido-registro", "archivo": "coche-compartido/registro.html", "nombre": "Crear cuenta", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Alta con correo y teléfono verificados, y elección de papel."},
+    {"id": "compartido-inicio", "archivo": "coche-compartido/inicio.html", "nombre": "Inicio", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Próximo viaje y semana, como pasajera o como conductora."},
+    {"id": "compartido-trayecto", "archivo": "coche-compartido/trayecto.html", "nombre": "Mi trayecto habitual", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Origen, destino, horarios, repetición semanal y cambios de un día."},
+    {"id": "compartido-companeros", "archivo": "coche-compartido/companeros.html", "nombre": "Compañeros", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Personas compatibles, habituales y opción solo entre mujeres."},
+    {"id": "compartido-viaje", "archivo": "coche-compartido/viaje.html", "nombre": "Detalle del viaje", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Recorrido, desvío y precio antes de confirmar."},
+    {"id": "compartido-solicitudes", "archivo": "coche-compartido/solicitudes.html", "nombre": "Solicitudes", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Aceptar, rechazar y organizar el coche con varios pasajeros."},
+    {"id": "compartido-chat", "archivo": "coche-compartido/chat.html", "nombre": "Chat del viaje", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Conversación simulada entre conductor y viajeros."},
+    {"id": "compartido-en-curso", "archivo": "coche-compartido/en-curso.html", "nombre": "Viaje en curso", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Confirmación de la subida y registro del viaje."},
+    {"id": "compartido-actividad", "archivo": "coche-compartido/actividad.html", "nombre": "Actividad", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Historial de viajes, cargos y abonos."},
+    {"id": "compartido-ayuda", "archivo": "coche-compartido/ayuda.html", "nombre": "Ayuda y seguridad", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Canal para comunicar incidencias de uso o seguridad."},
+    {"id": "compartido-perfil", "archivo": "coche-compartido/perfil.html", "nombre": "Mi perfil", "modulo": "compartido", "grupo": "Coche compartido", "descripcion": "Cuenta, coche, privacidad y opción solo entre mujeres."}
   ]
 }/*DATOS-FIN*/;
 

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Detalle del viaje · Coche compartido · arraigIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/layout-mobile.css">
+<link rel="stylesheet" href="../css/layout-compartido.css">
+<script defer src="../js/data.js"></script>
+<script defer src="../js/datos/coche-compartido.js"></script>
+<script defer src="../js/ui.js"></script>
+<script defer src="../js/nav.js"></script>
+<script defer src="../js/maps.js"></script>
+<script defer src="../js/coche-compartido.js"></script>
+</head>
+<body class="mob-body" data-module="compartido" data-page="compartido-viaje">
+<a class="c-index-link c-index-link--floating" href="../login.html">← Cambiar de perfil</a>
+<main class="mob-stage">
+  <div class="c-phone-frame" data-accent="compartido">
+    <div class="c-phone-frame__screen">
+      <span class="c-phone-frame__notch" aria-hidden="true"></span>
+      <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
+      <header class="app-bar">
+        <a class="c-btn c-btn--ghost c-btn--icon app-bar__back" href="companeros.html" aria-label="Volver"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <h1 class="app-bar__title">Detalle del viaje</h1>
+      </header>
+      <div class="c-phone-frame__content">
+        <div class="app-content cc-pila">
+          <div class="c-map cc-mapa" id="mapa" role="region" aria-label="Recorrido aproximado"><div class="c-map__canvas"></div><div class="c-map__fallback">Mapa no disponible</div></div>
+          <div class="cc-fila"><div class="cc-fila__texto"><strong data-cuando></strong><span class="u-small u-muted" data-dias></span></div><span data-estado aria-live="polite"></span></div>
+          <div class="c-card"><div class="cc-cuerpo"><div class="cc-fila" data-persona></div><ul class="cc-datos" data-detalles></ul></div></div>
+          <section class="c-card" aria-labelledby="t-rec"><div class="cc-cuerpo"><h2 class="app-section__title" id="t-rec">Recorrido</h2><ol class="c-timeline" data-recorrido></ol></div></section>
+          <section class="c-card" aria-labelledby="t-precio"><div class="cc-cuerpo"><h2 class="app-section__title" id="t-precio" data-precio-titulo></h2><div data-precio></div><p class="u-small u-muted" data-reglas></p></div></section>
+          <div class="cc-pila" style="padding-bottom:var(--sp-4)" data-acciones></div>
+        </div>
+      </div>
+      <nav class="app-tabbar" aria-label="Menú de la app">
+        <a class="app-tabbar__tab" href="inicio.html" data-page="compartido-inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg><span>Inicio</span></a>
+        <a class="app-tabbar__tab" href="companeros.html" data-page="compartido-companeros"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Compañeros</span></a>
+        <a class="app-tabbar__tab" href="chat.html" data-page="compartido-chat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Mensajes</span></a>
+        <a class="app-tabbar__tab" href="actividad.html" data-page="compartido-actividad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Actividad</span></a>
+      </nav>
+      <span class="c-phone-frame__home" aria-hidden="true"></span>
+    </div>
+  </div>
+  <p class="mob-caption">App de coche compartido · Detalle del viaje</p>
+</main>
+<div class="c-modal" id="cancelar" role="dialog" aria-modal="true" aria-labelledby="t-cancelar">
+  <div class="c-modal__dialog">
+    <div class="c-modal__header"><h2 class="c-modal__title" id="t-cancelar">¿Cancelar el viaje?</h2><button class="c-btn c-btn--ghost c-btn--icon" type="button" data-close aria-label="Cerrar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="c-modal__body"><p data-cancelar-texto></p><div class="c-field"><label class="c-field__label" for="motivo">Motivo</label><select class="c-select" id="motivo"><option>Cambio de horario</option><option>No viajo ese día</option><option>He encontrado otra opción</option><option>Prefiero no decirlo</option></select></div></div>
+    <div class="c-modal__footer"><button class="c-btn c-btn--ghost" type="button" data-close>Volver</button><button class="c-btn c-btn--danger" type="button" data-confirmar-cancelar>Cancelar viaje</button></div>
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var D = TAD.compartido, f = TAD.fmt, h = f.html, $ = CC.$, todos = CC.todos, poner = CC.poner;
+  var id = location.hash.slice(1), c = D.compatible(id) || D.compatible("cc4");
+  id = c.persona;
+  var p = D.persona(id), conduce = D.conduce(p), t = D.trayecto, hoy = id === "cc2";
+  // El viaje de hoy con Marcos es la vuelta; el resto se propone para el próximo día posible
+  var fecha = hoy ? TAD.fecha : (conduce ? "2026-04-15" : D.miCoche.fecha);
+  var salida = hoy ? D.enCurso.salida : (conduce ? c.salida : t.ida);
+  var pasa = hoy ? c.pasa.slice().reverse() : c.pasa;
+  var recogida = hoy ? t.destino : c.recogida;
+  CC.mapa("#mapa", pasa, recogida);
+  poner("[data-cuando]", CC.dia(fecha));
+  poner("[data-dias]", (hoy ? "Vuelta" : "Ida") + " · " + (conduce ? "viajas como pasajera" : "conduces tú"));
+  $("[data-persona]").innerHTML = CC.avatar(id, "lg") + '<span class="cc-fila__texto"><strong>' + h(p.nombre) + '</strong><span class="u-small u-muted">★ ' + f.numero(p.valoracion, 1) + " · " + p.viajes + " viajes · cuenta verificada</span>" +
+    (conduce ? '<span class="u-small">' + h(p.coche.modelo) + " · " + p.coche.matricula + "</span>" : "") + "</span>";
+  var ocupantes = hoy ? "Viajas con " + D.nombreCorto("cc3") : (conduce ? (p.coche.plazas - c.ocupadas) + " plazas libres de " + p.coche.plazas : "Necesita 1 plaza");
+  $("[data-detalles]").innerHTML = '<li><span class="cc-pct">' + f.porcentaje(c.pct) + ' compatible</span></li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.25"/><circle cx="18" cy="6" r="2.25"/><path d="M8.25 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.75"/></svg> ' + (c.desvioMin ? "Desvío de " + c.desvioMin + " min (" + f.numero(c.desvioKm, c.desvioKm % 1 ? 1 : 0) + " km)" : "Sin desvío") + '</li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg> ' + h(ocupantes) + "</li>";
+
+  // La hora de salida que se anuncia es la de tu punto de encuentro, aunque el coche venga de antes
+  var ini = TAD.minutos(salida), fin = ini + t.duracionMin + (hoy ? 2 : c.desvioMin), paso = (fin - ini) / (pasa.length - 1);
+  var antes = conduce ? pasa.indexOf(recogida) * paso : 0;
+  $("[data-recorrido]").innerHTML = pasa.map(function (l, i) {
+    var m = Math.round(ini - antes + paso * i);
+    var nota = l === recogida ? (conduce ? "Subes aquí" : "Sube " + D.nombreCorto(id)) : (l === (hoy ? t.origen : t.destino) ? (conduce ? "Bajas aquí" : "Llegada") : (i === 0 ? "Salida" : "De paso"));
+    return '<li class="c-timeline__item' + (l === recogida ? " is-current" : "") + '"><span class="c-timeline__time">' + f.hora(m) + '</span><span class="c-timeline__content"><span class="c-timeline__title">' + h(D.lugar(l).nombre) + '</span><span class="c-timeline__desc">' + h(nota) + "</span></span></li>";
+  }).join("");
+
+  poner("[data-precio-titulo]", conduce ? "Lo que pagas" : "Lo que recibes por llevar a " + D.nombreCorto(id));
+  $("[data-precio]").innerHTML = conduce ? CC.desglosePasajero(c.km) : CC.desgloseConductora([c.km]);
+  poner("[data-reglas]", "Importes de ejemplo. Se aplican las reglas aprobadas por el AUF. Cancelar no tiene coste hasta " + D.reglas.cancelacionSinCosteMin / 60 + " horas antes de la salida.");
+
+  function pintar() {
+    var e = CC.solicitud(id), a = "", chat = hoy ? '<a class="c-btn c-btn--secondary c-btn--block" href="chat.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg> Abrir el chat del viaje</a>' : "";
+    $("[data-estado]").innerHTML = e ? CC.estado(e === "Aceptada" ? "Confirmado" : e) : "";
+    if (e === "Aceptada") a = chat + '<button class="c-btn c-btn--ghost c-btn--block" type="button" data-open="cancelar">Cancelar viaje</button>';
+    else if (e === "Pendiente") a = '<button class="c-btn c-btn--primary c-btn--lg c-btn--block" type="button" data-aceptar>Aceptar a ' + h(D.nombreCorto(id)) + '</button><button class="c-btn c-btn--ghost c-btn--block" type="button" data-rechazar>Rechazar</button>';
+    else if (e === "Enviada") a = '<div class="c-alert"><div class="c-alert__body"><strong class="c-alert__title">Esperando a ' + h(D.nombreCorto(id)) + '</strong>Te avisamos en cuanto responda.</div></div><button class="c-btn c-btn--ghost c-btn--block" type="button" data-open="cancelar">Retirar la solicitud</button>';
+    else a = (e ? '<p class="u-muted" style="margin:0">Puedes volver a pedirlo si cambias de idea.</p>' : "") + '<button class="c-btn c-btn--primary c-btn--lg c-btn--block" type="button" data-pedir>' + (conduce ? "Pedir plaza por " + f.euros(D.precio(c.km).paga) : "Ofrecer plaza") + "</button>";
+    $("[data-acciones]").innerHTML = a;
+  }
+  pintar();
+  poner("[data-cancelar-texto]", "Avisaremos a " + D.nombreCorto(id) + ". Faltan más de " + D.reglas.cancelacionSinCosteMin / 60 + " horas para la salida: no tiene coste.");
+  document.addEventListener("click", function (ev) {
+    var q = function (s) { return ev.target.closest(s); };
+    if (q("[data-pedir]")) {
+      CC.ponerSolicitud(id, "Enviada"); pintar();
+      TADUI.toast(D.nombreCorto(id) + " tiene que aceptarla. Todavía no se cobra nada.", { titulo: "Solicitud enviada" });
+      // Respuesta simulada para la demostración
+      setTimeout(function () {
+        if (CC.solicitud(id) !== "Enviada") return;
+        CC.ponerSolicitud(id, "Aceptada"); pintar();
+        TADUI.toast(D.nombreCorto(id) + " ha aceptado. Nos vemos a las " + salida + ".", { titulo: "Viaje confirmado" });
+      }, 4000);
+    }
+    if (q("[data-aceptar]")) { CC.ponerSolicitud(id, "Aceptada"); pintar(); TADUI.toast(D.nombreCorto(id) + " ya tiene plaza en tu coche.", { titulo: "Solicitud aceptada" }); }
+    if (q("[data-rechazar]")) { CC.ponerSolicitud(id, "Rechazada"); pintar(); TADUI.toast("Hemos avisado a " + D.nombreCorto(id) + ".", { titulo: "Solicitud rechazada" }); }
+    if (q("[data-confirmar-cancelar]")) { CC.ponerSolicitud(id, "Cancelada"); TADUI.cerrar(); pintar(); TADUI.toast("Hemos avisado a " + D.nombreCorto(id) + ". No tiene coste.", { titulo: "Viaje cancelado" }); }
+  });
+  window.addEventListener("hashchange", function () { location.reload(); });
+});
+</script>
+</body>
+</html>

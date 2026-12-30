@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mi perfil · Coche compartido · arraigIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/layout-mobile.css">
+<link rel="stylesheet" href="../css/layout-compartido.css">
+<script defer src="../js/data.js"></script>
+<script defer src="../js/datos/coche-compartido.js"></script>
+<script defer src="../js/ui.js"></script>
+<script defer src="../js/nav.js"></script>
+<script defer src="../js/coche-compartido.js"></script>
+</head>
+<body class="mob-body" data-module="compartido" data-page="compartido-perfil">
+<a class="c-index-link c-index-link--floating" href="../login.html">← Cambiar de perfil</a>
+<main class="mob-stage">
+  <div class="c-phone-frame" data-accent="compartido">
+    <div class="c-phone-frame__screen">
+      <span class="c-phone-frame__notch" aria-hidden="true"></span>
+      <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
+      <header class="app-bar">
+        <a class="c-btn c-btn--ghost c-btn--icon app-bar__back" href="inicio.html" aria-label="Volver"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <h1 class="app-bar__title">Mi perfil</h1>
+      </header>
+      <div class="c-phone-frame__content">
+        <div class="app-content cc-pila">
+          <div class="c-card"><div class="cc-cuerpo"><div class="cc-fila" data-persona></div><ul class="cc-datos"><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Correo verificado</li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Teléfono verificado</li></ul></div></div>
+          <div class="c-card"><div class="cc-cuerpo"><h2 class="app-section__title">Cómo viajo</h2><div class="cc-selector" role="group" aria-label="Papel habitual"><button type="button" data-papel="pasajero">Pasajera</button><button type="button" data-papel="ambos">Las dos</button><button type="button" data-papel="conductor">Conductora</button></div><dl class="c-datalist" data-coche></dl></div></div>
+          <div class="c-card"><div class="cc-cuerpo"><h2 class="app-section__title">Seguridad y privacidad</h2>
+            <label class="c-switch"><input type="checkbox" role="switch" data-mujeres> Viajar solo entre mujeres</label>
+            <p class="u-small u-muted">Solo verás a otras mujeres, y solo ellas te verán.</p>
+            <label class="c-switch"><input type="checkbox" role="switch"> Mostrar mi teléfono a mis compañeros</label>
+            <p class="u-small u-muted">Desactivado, habláis solo por el chat.</p></div></div>
+          <div class="c-card"><ul class="c-list">
+            <li class="c-list__item"><a class="c-list__button" href="trayecto.html"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.25"/><circle cx="18" cy="6" r="2.25"/><path d="M8.25 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.75"/></svg></span><span class="c-list__title">Mi trayecto habitual</span><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+            <li class="c-list__item"><a class="c-list__button" href="companeros.html#habituales"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></span><span class="c-list__title">Compañeros habituales</span><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+            <li class="c-list__item"><a class="c-list__button" href="actividad.html#cuentas"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 6.8a7 7 0 1 0 0 10.4"/><path d="M4 10h9M4 14h9"/></svg></span><span class="c-list__title">Cargos y abonos</span><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+            <li class="c-list__item"><a class="c-list__button" href="ayuda.html"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span><span class="c-list__title">Ayuda y seguridad</span><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          </ul></div>
+          <a class="c-btn c-btn--ghost c-btn--block" href="index.html">Salir</a>
+        </div>
+      </div>
+      <nav class="app-tabbar" aria-label="Menú de la app">
+        <a class="app-tabbar__tab" href="inicio.html" data-page="compartido-inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg><span>Inicio</span></a>
+        <a class="app-tabbar__tab" href="companeros.html" data-page="compartido-companeros"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Compañeros</span></a>
+        <a class="app-tabbar__tab" href="chat.html" data-page="compartido-chat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Mensajes</span></a>
+        <a class="app-tabbar__tab" href="actividad.html" data-page="compartido-actividad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Actividad</span></a>
+      </nav>
+      <span class="c-phone-frame__home" aria-hidden="true"></span>
+    </div>
+  </div>
+  <p class="mob-caption">App de coche compartido · Mi perfil</p>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var D = TAD.compartido, f = TAD.fmt, h = f.html, $ = CC.$, todos = CC.todos, poner = CC.poner;
+  var yo = D.persona(D.yo);
+  $("[data-persona]").innerHTML = CC.avatar(yo.id, "lg") + '<span class="cc-fila__texto"><strong>' + h(yo.nombre) + '</strong><span class="u-small u-muted">★ ' + f.numero(yo.valoracion, 1) + " · " + yo.viajes + " viajes · " + h(yo.nucleo) + '</span><span class="u-small u-muted">' + h(yo.correo) + " · " + h(yo.telefono) + "</span></span>";
+  $("[data-coche]").innerHTML = "<dt>Coche</dt><dd>" + h(yo.coche.modelo) + "</dd><dt>Matrícula</dt><dd>" + yo.coche.matricula + "</dd><dt>Plazas</dt><dd>" + yo.coche.plazas + "</dd>";
+  function papel(x) { CC.guardar("papel", x); todos("[data-papel]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-papel") === x)); }); $("[data-coche]").hidden = x === "pasajero"; }
+  papel(CC.leer("papel", yo.rol));
+  todos("[data-papel]").forEach(function (b) { b.addEventListener("click", function () { papel(b.getAttribute("data-papel")); }); });
+  var sw = $("[data-mujeres]"); sw.checked = CC.leer("mujeres", false);
+  sw.addEventListener("change", function () { CC.guardar("mujeres", sw.checked); });
+});
+</script>
+</body>
+</html>

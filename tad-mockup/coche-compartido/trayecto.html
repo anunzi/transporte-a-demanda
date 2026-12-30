@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mi trayecto habitual · Coche compartido · arraigIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/layout-mobile.css">
+<link rel="stylesheet" href="../css/layout-compartido.css">
+<script defer src="../js/data.js"></script>
+<script defer src="../js/datos/coche-compartido.js"></script>
+<script defer src="../js/ui.js"></script>
+<script defer src="../js/nav.js"></script>
+<script defer src="../js/coche-compartido.js"></script>
+</head>
+<body class="mob-body" data-module="compartido" data-page="compartido-trayecto">
+<a class="c-index-link c-index-link--floating" href="../login.html">← Cambiar de perfil</a>
+<main class="mob-stage">
+  <div class="c-phone-frame" data-accent="compartido">
+    <div class="c-phone-frame__screen">
+      <span class="c-phone-frame__notch" aria-hidden="true"></span>
+      <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
+      <header class="app-bar">
+        <a class="c-btn c-btn--ghost c-btn--icon app-bar__back" href="inicio.html" aria-label="Volver"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <h1 class="app-bar__title">Mi trayecto habitual</h1>
+      </header>
+      <div class="c-phone-frame__content">
+        <div class="app-content cc-pila">
+          <form class="cc-pila" id="form-trayecto">
+            <div class="c-card"><div class="cc-cuerpo">
+              <div class="c-field"><label class="c-field__label" for="origen">Origen</label><select class="c-select" id="origen" data-lugares="origen"></select></div>
+              <div class="c-field"><label class="c-field__label" for="destino">Destino</label><select class="c-select" id="destino" data-lugares="destino"></select></div>
+              <label class="c-switch"><input type="checkbox" role="switch" id="iyv" checked> Ida y vuelta</label>
+              <div class="cc-dos">
+                <div class="c-field"><label class="c-field__label" for="ida">Salida de la ida</label><input class="c-input" type="time" id="ida"></div>
+                <div class="c-field" data-vuelta><label class="c-field__label" for="vuelta">Salida de la vuelta</label><input class="c-input" type="time" id="vuelta"></div>
+              </div>
+              <div class="c-field"><label class="c-field__label" for="flex">Margen de horario</label><select class="c-select" id="flex"><option>5 minutos</option><option selected>10 minutos</option><option>20 minutos</option></select></div>
+              <fieldset class="cc-dias" data-dias><legend>Días</legend></fieldset>
+              <label class="c-switch"><input type="checkbox" role="switch" checked> Repetir cada semana</label>
+            </div></div>
+            <button class="c-btn c-btn--primary c-btn--lg c-btn--block" type="submit">Guardar trayecto</button>
+          </form>
+          <section class="cc-pila" aria-labelledby="t-dias" style="padding-bottom:var(--sp-4)">
+            <h2 class="app-section__title" style="margin:0" id="t-dias">Cambiar solo un día</h2>
+            <p class="u-small u-muted" style="margin:0">El resto de las semanas no cambia.</p>
+            <div class="c-card"><ul class="c-list" data-semana></ul></div>
+          </section>
+        </div>
+      </div>
+      <nav class="app-tabbar" aria-label="Menú de la app">
+        <a class="app-tabbar__tab" href="inicio.html" data-page="compartido-inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg><span>Inicio</span></a>
+        <a class="app-tabbar__tab" href="companeros.html" data-page="compartido-companeros"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Compañeros</span></a>
+        <a class="app-tabbar__tab" href="chat.html" data-page="compartido-chat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Mensajes</span></a>
+        <a class="app-tabbar__tab" href="actividad.html" data-page="compartido-actividad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Actividad</span></a>
+      </nav>
+      <span class="c-phone-frame__home" aria-hidden="true"></span>
+    </div>
+  </div>
+  <p class="mob-caption">App de coche compartido · Mi trayecto habitual</p>
+</main>
+<div class="c-modal" id="cambio-dia" role="dialog" aria-modal="true" aria-labelledby="t-cambio-dia">
+  <div class="c-modal__dialog">
+    <div class="c-modal__header"><h2 class="c-modal__title" id="t-cambio-dia">Cambiar solo este día</h2><button class="c-btn c-btn--ghost c-btn--icon" type="button" data-close aria-label="Cerrar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="c-modal__body"><p data-dia-nombre></p>
+      <label class="c-switch"><input type="checkbox" role="switch" id="d-no"> Ese día no viajo</label>
+      <div class="cc-dos" style="margin-top:var(--sp-3)" data-horas-dia><div class="c-field"><label class="c-field__label" for="d-ida">Ida</label><input class="c-input" type="time" id="d-ida"></div><div class="c-field"><label class="c-field__label" for="d-vuelta">Vuelta</label><input class="c-input" type="time" id="d-vuelta"></div></div></div>
+    <div class="c-modal__footer"><button class="c-btn c-btn--ghost" type="button" data-close>Cancelar</button><button class="c-btn c-btn--primary" type="button" data-guardar-dia>Guardar</button></div>
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var D = TAD.compartido, f = TAD.fmt, h = f.html, $ = CC.$, todos = CC.todos, poner = CC.poner;
+  var t = D.trayecto, dia = null;
+  todos("[data-lugares]").forEach(function (s) {
+    var clave = s.getAttribute("data-lugares");
+    s.innerHTML = D.lugares.map(function (l) { return '<option value="' + l.id + '"' + (l.id === t[clave] ? " selected" : "") + ">" + h(l.nombre) + "</option>"; }).join("");
+  });
+  $("#ida").value = t.ida; $("#vuelta").value = t.vuelta;
+  $("[data-dias]").insertAdjacentHTML("beforeend", ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"].map(function (n, i) {
+    return '<label><input type="checkbox" aria-label="' + n + '"' + (t.dias.indexOf(i + 1) !== -1 ? " checked" : "") + '><span aria-hidden="true">' + "LMXJVSD"[i] + "</span></label>";
+  }).join(""));
+  $("#iyv").addEventListener("change", function () { $("[data-vuelta]").hidden = !this.checked; });
+  $("#form-trayecto").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if ($("#origen").value === $("#destino").value) { TADUI.toast("Elige un origen y un destino distintos.", { titulo: "Revisa el trayecto", tipo: "danger" }); return; }
+    TADUI.toast("Ya buscamos personas con tu recorrido y tu horario.", { titulo: "Trayecto guardado" });
+  });
+
+  function horario(d) {
+    var c = CC.leer("dias", {})[d.fecha];
+    return c || { ida: d.ida, vuelta: d.vuelta, cambio: d.cambio };
+  }
+  function pintar() {
+    $("[data-semana]").innerHTML = D.semana.filter(function (d) { return d.fecha > TAD.fecha; }).map(function (d) {
+      var x = horario(d);
+      return '<li class="c-list__item"><button class="c-list__button" type="button" data-dia="' + d.fecha + '"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span><span class="c-list__title">' + h(CC.dia(d.fecha)) + '</span><span class="c-list__meta">' +
+        (x.ida ? "Ida " + x.ida + " · Vuelta " + x.vuelta : "Sin viaje") + (x.cambio ? " · Cambiado" : "") + '</span></span><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span></button></li>';
+    }).join("");
+  }
+  pintar();
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-dia]");
+    if (!b) return;
+    dia = D.semana.filter(function (d) { return d.fecha === b.getAttribute("data-dia"); })[0];
+    var x = horario(dia);
+    poner("[data-dia-nombre]", CC.dia(dia.fecha));
+    $("#d-no").checked = !x.ida;
+    $("#d-ida").value = x.ida || t.ida; $("#d-vuelta").value = x.vuelta || t.vuelta;
+    $("[data-horas-dia]").hidden = !x.ida;
+    TADUI.abrir("cambio-dia", b);
+  });
+  $("#d-no").addEventListener("change", function () { $("[data-horas-dia]").hidden = this.checked; });
+  $("[data-guardar-dia]").addEventListener("click", function () {
+    var l = CC.leer("dias", {}), no = $("#d-no").checked;
+    l[dia.fecha] = { ida: no ? null : $("#d-ida").value, vuelta: no ? null : $("#d-vuelta").value, cambio: true };
+    CC.guardar("dias", l);
+    TADUI.cerrar(); pintar();
+    TADUI.toast(dia.con.length ? "Hemos avisado a " + CC.lista(dia.con) + " del cambio." : "El cambio vale solo para este día.", { titulo: "Día actualizado" });
+  });
+});
+</script>
+</body>
+</html>

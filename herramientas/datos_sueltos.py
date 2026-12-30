@@ -28,6 +28,11 @@ def main():
     buscar += [(c["nombre"], "conductor") for c in D["conductores"]]
     buscar += [(p["nombre"], "personal") for p in D["personal"]]
     buscar += [(u["dni"], "DNI") for u in D["usuarios"]]
+    cc = (RAIZ / "js" / "datos" / "coche-compartido.js").read_text(encoding="utf-8")
+    C = json.loads(re.search(r"/\*DATOS-INICIO\*/(.*?)/\*DATOS-FIN\*/", cc, re.S).group(1))
+    for p in C["personas"]:
+        buscar += [(p["nombre"], "coche compartido"), (" ".join(p["nombre"].split()[:2]), "coche compartido")]
+        buscar += [(p["coche"]["matricula"], "matrícula")] if "coche" in p else []
     patron_codigo = re.compile(r"TAD-2026-\d{5}")
 
     archivos = [RAIZ / p["archivo"] for p in D["pantallas"]] + [RAIZ / "paginas.html"]

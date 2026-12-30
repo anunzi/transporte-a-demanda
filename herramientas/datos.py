@@ -219,7 +219,26 @@ def main():
     check(any(f.get("reserva") == D["meta"]["reservaReferencia"] for f in D["facturas"]), "Falta el recibo de la reserva de referencia.")
 
     # --- Pantallas ---
-    check(len(D["pantallas"]) == 30, f"Hay {len(D['pantallas'])} pantallas en la lista; el inventario tiene 30.")
+    check(len(D["pantallas"]) == 42, f"Hay {len(D['pantallas'])} pantallas en la lista; el inventario tiene 42 (30 del brief y 12 de coche compartido).")
+
+    # --- Coche compartido (módulo complementario) ---
+    texto_cc = (DATA.parent / "datos" / "coche-compartido.js").read_text(encoding="utf-8")
+    C = json.loads(re.search(r"/\*DATOS-INICIO\*/(.*?)/\*DATOS-FIN\*/", texto_cc, re.S).group(1))
+    per, lug = {p["id"]: p for p in C["personas"]}, {l["id"] for l in C["lugares"]}
+    propios = {u["nombre"] for u in D["usuarios"]} | {c["nombre"] for c in D["conductores"]} | {p["nombre"] for p in D["personal"]}
+    for p in per.values():
+        check(p["nombre"] not in propios, f"Coche compartido: {p['nombre']} ya existe en el transporte a demanda.")
+        check((p["rol"] == "pasajero") == ("coche" not in p), f"Coche compartido: {p['nombre']} conduce y no tiene coche, o al revés.")
+    for c in C["compatibles"]:
+        check(c["persona"] in per and c["recogida"] in c["pasa"] and set(c["pasa"]) <= lug, f"Coche compartido: recorrido de {c['persona']} mal formado.")
+        if "ocupadas" in c:
+            check(c["ocupadas"] < per[c["persona"]]["coche"]["plazas"], f"Coche compartido: {c['persona']} no tiene plazas libres.")
+    check(all(per[i]["genero"] == "mujer" for i in C["soloMujeres"]), "Coche compartido: la opción entre mujeres incluye a un hombre.")
+    for v in C["historial"]:
+        check(set(v["con"]) <= set(per), f"Coche compartido: {v['id']} nombra a alguien que no existe.")
+        check(v["rol"] != "conductora" or len(v["kmPasajeros"]) == len(v["con"]), f"Coche compartido: {v['id']} no tiene un recorrido por pasajero.")
+        check(v["fecha"] <= D["meta"]["fecha"], f"Coche compartido: {v['id']} está en el futuro.")
+    check(all(m["hora"] <= D["meta"]["ahora"] for m in C["chat"]["mensajes"]), "Coche compartido: hay mensajes posteriores a la hora de la maqueta.")
 
     for e in errores:
         print("NO CUADRA:", e)

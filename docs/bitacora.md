@@ -84,3 +84,7 @@
 
 ## 2026-12-30 — Maqueta y producto, por separado (Matías)
 - Este repositorio queda solo para la maqueta de arraigIA. La documentación y la propuesta aprobada de Mesa de Ocaña pasaron a `anunzi/tad-mesa-ocana`, que tiene su propia sesión. Las rutas `documentacion/…` y `docs/propuesta-mvp-ocana.md` citadas más arriba están ahora allí.
+
+## 2026-12-30 — Coche compartido (Guillermo, a través de Matías)
+- Nueva app complementaria en `tad-mockup/coche-compartido/`: 12 pantallas, con acceso desde la portada, el acceso y el menú de páginas. Requisitos, pantallas y supuestos en `docs/coche-compartido.md`.
+- Color verde azulado para distinguirla del transporte a demanda. Importes de ejemplo, a la espera de las reglas del AUF.

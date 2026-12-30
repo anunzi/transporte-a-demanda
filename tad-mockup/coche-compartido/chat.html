@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chat del viaje · Coche compartido · arraigIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/layout-mobile.css">
+<link rel="stylesheet" href="../css/layout-compartido.css">
+<script defer src="../js/data.js"></script>
+<script defer src="../js/datos/coche-compartido.js"></script>
+<script defer src="../js/ui.js"></script>
+<script defer src="../js/nav.js"></script>
+<script defer src="../js/coche-compartido.js"></script>
+</head>
+<body class="mob-body" data-module="compartido" data-page="compartido-chat">
+<a class="c-index-link c-index-link--floating" href="../login.html">← Cambiar de perfil</a>
+<main class="mob-stage">
+  <h1 class="u-visually-hidden">Chat entre conductor y viajeros</h1>
+  <div class="cc-controles">
+    <button class="c-btn c-btn--primary" type="button" data-reproducir>Reproducir la conversación</button>
+    <span class="u-small u-muted">También puedes escribir en cualquiera de los dos móviles.</span>
+  </div>
+  <div class="cc-vista cc-selector" role="group" aria-label="Ver el chat como"><button type="button" data-ver="cc1" aria-pressed="true">Móvil de la viajera</button><button type="button" data-ver="cc2" aria-pressed="false">Móvil del conductor</button></div>
+  <div class="cc-escena">
+    <figure data-vista="cc1" class="is-visible">
+      <div class="c-phone-frame" data-accent="compartido"><div class="c-phone-frame__screen">
+        <span class="c-phone-frame__notch" aria-hidden="true"></span>
+      <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
+        <header class="app-bar">
+          <a class="c-btn c-btn--ghost c-btn--icon app-bar__back" href="inicio.html" aria-label="Volver"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          <div class="cc-nombre"><span data-titulo></span><span class="u-small u-muted" style="display:block;font-weight:var(--fw-regular)" data-viaje></span></div>
+          <button class="c-btn c-btn--ghost c-btn--icon" type="button" aria-label="Privacidad del chat" data-toast="Nadie ve tu teléfono. El chat se cierra cuando termina el viaje." data-toast-title="Chat del viaje"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></button>
+        </header>
+        <div class="c-phone-frame__content" data-hilo><div class="app-content"><p class="u-small u-muted" style="text-align:center">Los teléfonos personales no se comparten</p><ol class="cc-chat" aria-live="polite" data-chat></ol></div></div>
+        <div class="cc-redactar"><div class="cc-rapidos" data-rapidos></div>
+          <form><label class="u-visually-hidden" for="msg-cc1">Mensaje</label><input class="c-input" id="msg-cc1" autocomplete="off" placeholder="Escribe un mensaje"><button class="c-btn c-btn--primary c-btn--icon" type="submit" aria-label="Enviar mensaje" style="width:var(--touch-min);min-height:var(--touch-min)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>
+        <nav class="app-tabbar" aria-label="Menú de la app">
+        <a class="app-tabbar__tab" href="inicio.html" data-page="compartido-inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg><span>Inicio</span></a>
+        <a class="app-tabbar__tab" href="companeros.html" data-page="compartido-companeros"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Compañeros</span></a>
+        <a class="app-tabbar__tab" href="chat.html" data-page="compartido-chat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Mensajes</span></a>
+        <a class="app-tabbar__tab" href="actividad.html" data-page="compartido-actividad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Actividad</span></a>
+      </nav>
+        <span class="c-phone-frame__home" aria-hidden="true"></span>
+      </div></div>
+      <figcaption class="mob-caption" data-pie></figcaption>
+    </figure>
+    <figure data-vista="cc2">
+      <div class="c-phone-frame" data-accent="compartido"><div class="c-phone-frame__screen">
+        <span class="c-phone-frame__notch" aria-hidden="true"></span>
+      <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
+        <header class="app-bar">
+          <a class="c-btn c-btn--ghost c-btn--icon app-bar__back" href="inicio.html" aria-label="Volver"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+          <div class="cc-nombre"><span data-titulo></span><span class="u-small u-muted" style="display:block;font-weight:var(--fw-regular)" data-viaje></span></div>
+          <button class="c-btn c-btn--ghost c-btn--icon" type="button" aria-label="Privacidad del chat" data-toast="Nadie ve tu teléfono. El chat se cierra cuando termina el viaje." data-toast-title="Chat del viaje"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></button>
+        </header>
+        <div class="c-phone-frame__content" data-hilo><div class="app-content"><p class="u-small u-muted" style="text-align:center">Los teléfonos personales no se comparten</p><ol class="cc-chat" aria-live="polite" data-chat></ol></div></div>
+        <div class="cc-redactar"><div class="cc-rapidos" data-rapidos></div>
+          <form><label class="u-visually-hidden" for="msg-cc2">Mensaje</label><input class="c-input" id="msg-cc2" autocomplete="off" placeholder="Escribe un mensaje"><button class="c-btn c-btn--primary c-btn--icon" type="submit" aria-label="Enviar mensaje" style="width:var(--touch-min);min-height:var(--touch-min)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>
+        <nav class="app-tabbar" aria-label="Menú de la app">
+        <a class="app-tabbar__tab" href="inicio.html" data-page="compartido-inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg><span>Inicio</span></a>
+        <a class="app-tabbar__tab" href="companeros.html" data-page="compartido-companeros"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>Compañeros</span></a>
+        <a class="app-tabbar__tab" href="chat.html" data-page="compartido-chat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Mensajes</span></a>
+        <a class="app-tabbar__tab" href="actividad.html" data-page="compartido-actividad"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Actividad</span></a>
+      </nav>
+        <span class="c-phone-frame__home" aria-hidden="true"></span>
+      </div></div>
+      <figcaption class="mob-caption" data-pie></figcaption>
+    </figure>
+  </div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var D = TAD.compartido, h = TAD.fmt.html, todos = CC.todos, $ = CC.$, ch = D.chat, ahora = TAD.momento();
+  var vistas = todos("[data-vista]"), enviados = ch.mensajes.slice(), escribe = null, turno = { cc1: 0, cc2: 0 }, espera = null, tanda = 0;
+
+  vistas.forEach(function (v) {
+    var yo = v.getAttribute("data-vista"), otros = [ch.conductor].concat(ch.pasajeros).filter(function (x) { return x !== yo; });
+    v.querySelector("[data-titulo]").textContent = CC.lista(otros);
+    v.querySelector("[data-viaje]").textContent = "Viaje de hoy · " + D.enCurso.salida;
+    v.querySelector("[data-pie]").textContent = D.nombreCorto(yo) + (yo === ch.conductor ? ", conductor" : ", viajera");
+    v.querySelector("[data-rapidos]").innerHTML = ch.rapidos[yo].map(function (t) { return '<button class="c-chip" type="button" data-rapido>' + h(t) + "</button>"; }).join("");
+  });
+
+  function pintar() {
+    vistas.forEach(function (v) {
+      var yo = v.getAttribute("data-vista");
+      v.querySelector("[data-chat]").innerHTML = enviados.map(function (m) {
+        var mio = m.de === yo, rol = m.de === ch.conductor ? " · conductor" : "";
+        return '<li' + (mio ? ' class="es-mio"' : "") + '><span class="cc-chat__quien">' + (mio ? "Tú" : h(D.nombreCorto(m.de)) + rol) + " · " + m.hora + '</span><span class="cc-chat__globo">' + h(m.texto) + "</span></li>";
+      }).join("") + (escribe && escribe !== yo ? '<li class="cc-chat__escribe">' + h(D.nombreCorto(escribe)) + " está escribiendo…</li>" : "");
+      var hilo = v.querySelector("[data-hilo]"); hilo.scrollTop = hilo.scrollHeight;
+    });
+  }
+  pintar();
+
+  function parar() { tanda++; clearTimeout(espera); escribe = null; }
+  function enviar(yo, texto) {
+    // Si se escribe durante la reproducción, se completa la conversación antes
+    if (reproduciendo) { enviados = ch.mensajes.slice(); fin(); }
+    parar();
+    enviados.push({ de: yo, hora: ahora, texto: texto }); pintar();
+    var otro = yo === ch.conductor ? D.yo : ch.conductor, mia = tanda;
+    espera = setTimeout(function () {
+      if (mia !== tanda) return;
+      escribe = otro; pintar();
+      espera = setTimeout(function () {
+        if (mia !== tanda) return;
+        var r = ch.respuestas[otro]; escribe = null;
+        enviados.push({ de: otro, hora: ahora, texto: r[turno[otro]++ % r.length] }); pintar();
+      }, 1600);
+    }, 700);
+  }
+  vistas.forEach(function (v) {
+    var yo = v.getAttribute("data-vista"), campo = v.querySelector("input");
+    v.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var t = campo.value.trim(); if (!t) return;
+      campo.value = ""; enviar(yo, t);
+    });
+    todos("[data-rapido]", v).forEach(function (b) { b.addEventListener("click", function () { enviar(yo, b.textContent); }); });
+  });
+
+  var reproduciendo = false, boton = $("[data-reproducir]");
+  function fin() { reproduciendo = false; boton.textContent = "Reproducir la conversación"; }
+  boton.addEventListener("click", function () {
+    parar();
+    if (reproduciendo) { enviados = ch.mensajes.slice(); fin(); pintar(); return; }
+    reproduciendo = true; boton.textContent = "Mostrar todo"; enviados = []; pintar();
+    var mia = tanda, i = 0;
+    (function siguiente() {
+      if (mia !== tanda) return;
+      if (i >= ch.mensajes.length) { fin(); return; }
+      var m = ch.mensajes[i++];
+      escribe = m.de; pintar();
+      espera = setTimeout(function () {
+        if (mia !== tanda) return;
+        escribe = null; enviados.push(m); pintar();
+        espera = setTimeout(siguiente, 900);
+      }, 700 + m.texto.length * 22);
+    })();
+  });
+
+  todos("[data-ver]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      todos("[data-ver]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      vistas.forEach(function (v) { v.classList.toggle("is-visible", v.getAttribute("data-vista") === b.getAttribute("data-ver")); });
+      pintar();
+    });
+  });
+});
+</script>
+</body>
+</html>

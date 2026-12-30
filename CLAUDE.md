@@ -47,6 +47,10 @@ Es un proyecto **aparte del panel de Anunzi**: no comparte código, base de dato
 - **«IA responsable»**: **no va en el menú lateral** ni tiene pantalla propia. Se construye solo el panel dentro de `motor/reglas.html`, como pide el brief. Una pantalla propia sería un cambio al inventario y se pide aparte.
 - **«Acceder con Cl@ve»**: lleva el logo de Cl@ve. Es la única excepción a la regla de «sin logos reales».
 
+## Coche compartido (2026-12-30, pedido de Guillermo a través de Matías)
+- App complementaria y separada del transporte a demanda, en `tad-mockup/coche-compartido/` (12 pantallas). Es una ampliación del inventario del brief, aprobada por Matías. Requisitos y decisiones en `docs/coche-compartido.md`.
+- Importes, porcentajes y plazos son de ejemplo hasta tener las reglas del AUF. No escribirlos en las pantallas: salen de `js/datos/coche-compartido.js`.
+
 ## Plan de trabajo
 - Plan general, orden de sesiones, reglas comunes y decisiones: `docs/plan.md`. **Leerlo siempre.**
 - Un plan por bloque: `docs/plan-bloque-1.md` … `docs/plan-bloque-7.md`. Cada sesión construye solo lo de su plan y para.
