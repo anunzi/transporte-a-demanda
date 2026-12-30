@@ -11,12 +11,14 @@ Pedido de Guillermo, transmitido por Matías el 2026-12-30. Es un complemento de
 | Compañeros habituales, sin acreditar viajes después | `companeros.html` («Habituales», con aviso) |
 | Precio, aportaciones e incentivos antes de confirmar | `viaje.html` |
 | Registro del viaje, historial, cargos y abonos, incidencias de uso o seguridad | `en-curso.html`, `actividad.html`, `ayuda.html` |
-| Carpooling femenino | Opción «solo entre mujeres» en `registro.html`, `perfil.html` y `companeros.html` |
-| Simular un chat entre conductor y viajeros | `chat.html`, con los dos móviles a la vez |
+| Verificar el perfil | `verificacion.html` (documento y foto, con revisión de una persona) |
+| Carpooling femenino | Opción «solo entre mujeres», disponible solo con el perfil verificado: `verificacion.html`, `perfil.html` y `companeros.html` |
+| Gestión por la administración | `tad-mockup/admin/coche-compartido.html` |
+| Simular un chat entre conductor y viajeros | `chat.html`, con los dos móviles a la vez: viajera en claro, conductor en oscuro |
 
 ## Supuestos por confirmar
 - **Reglas del AUF**: los importes son inventados (0,10 € por km, incentivo del 50 % al pasajero y 0,50 € por viaje al conductor; cancelación sin coste hasta 2 horas antes).
 - **Registro del viaje**: lo confirman conductor y pasajero durante el trayecto.
-- **Solo entre mujeres**: quien la activa ve solo a mujeres y solo ellas la ven. Falta decidir cómo se acredita.
+- **Solo entre mujeres**: quien la activa ve solo a mujeres verificadas y solo ellas la ven. Se acredita con la verificación del perfil (Matías, 2026-12-30).
 - **Nombre**: en pantalla se llama «Coche compartido».
-- **Gestión interna**: no hay pantallas para la administración (reglas, incentivos, incidencias); no estaban en el pedido.
+- **Documentos de identidad**: antes del producto real hay que definir quién los revisa, cuánto tiempo se guardan y la base legal para tratarlos.

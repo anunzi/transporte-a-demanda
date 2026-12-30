@@ -39,6 +39,7 @@
             <a class="c-card c-card--link" href="trayecto.html"><span class="cc-cuerpo cc-fila" style="display:flex"><span class="cc-fila__texto"><strong data-trayecto></strong><span class="u-small u-muted" data-horario></span></span><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span></span></a>
             <div class="c-chip-group" role="group" aria-label="Filtrar"><button class="c-chip" type="button" data-tipo="todos">Todos</button><button class="c-chip" type="button" data-tipo="conducen">Ofrecen plaza</button><button class="c-chip" type="button" data-tipo="buscan">Buscan plaza</button></div>
             <label class="c-switch"><input type="checkbox" role="switch" data-mujeres> Solo entre mujeres</label>
+            <p class="u-small u-muted" style="margin:0" data-aviso-mujeres></p>
             <p class="u-small u-muted" style="margin:0" aria-live="polite" data-total></p>
             <div class="cc-pila" data-lista></div>
           </section>
@@ -66,13 +67,12 @@ document.addEventListener("DOMContentLoaded", function () {
   poner("[data-trayecto]", D.lugar(t.origen).nombre + " → " + D.lugar(t.destino).nombre);
   poner("[data-horario]", "Ida " + t.ida + " · Vuelta " + t.vuelta + " · ± " + t.flexMin + " min");
   var sw = $("[data-mujeres]");
-  sw.checked = CC.leer("mujeres", false);
 
   function tarjeta(c) {
     var p = D.persona(c.persona), conduce = D.conduce(p), fav = CC.favoritos().indexOf(p.id) !== -1, e = CC.solicitud(p.id);
     var libres = conduce ? p.coche.plazas - c.ocupadas : 0;
     var dinero = conduce ? "Pagas " + f.euros(D.precio(c.km).paga) : "Aporta " + f.euros(D.precio(c.km).aportacion);
-    return '<article class="c-card"><div class="cc-cuerpo"><div class="cc-fila">' + CC.avatar(p.id) + '<span class="cc-fila__texto"><strong>' + h(p.nombre) + '</strong><span class="u-small u-muted">★ ' + f.numero(p.valoracion, 1) + " · " + p.viajes + " viajes</span></span>" +
+    return '<article class="c-card"><div class="cc-cuerpo"><div class="cc-fila">' + CC.avatar(p.id) + '<span class="cc-fila__texto"><strong>' + h(p.nombre) + '</strong><span class="u-small u-muted">★ ' + f.numero(p.valoracion, 1) + " · " + p.viajes + " viajes" + (p.perfil === "verificado" ? " · perfil verificado" : "") + "</span></span>" +
       '<button class="c-btn c-btn--ghost c-btn--icon cc-fav" type="button" data-fav="' + p.id + '" aria-pressed="' + fav + '" aria-label="' + h("Guardar a " + p.nombre + " en habituales") + '"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button></div>' +
       '<div class="cc-fila cc-fila--inicio" style="flex-wrap:wrap;gap:var(--sp-2)"><span class="cc-pct">' + f.porcentaje(c.pct) + ' compatible</span><span class="c-badge c-badge--neutral c-badge--plain">' + (conduce ? "Ofrece plaza" : "Busca plaza") + "</span>" +
       (D.soloMujeres.indexOf(p.id) !== -1 ? '<span class="c-badge c-badge--info c-badge--plain">Solo entre mujeres</span>' : "") + (e ? CC.estado(e) : "") + "</div>" +
@@ -83,21 +83,22 @@ document.addEventListener("DOMContentLoaded", function () {
   function pintar() {
     var l = D.compatibles.filter(function (c) {
       var p = D.persona(c.persona);
-      return (!sw.checked || p.genero === "mujer") &&
+      return CC.visible(p.id) && (!sw.checked || (p.genero === "mujer" && p.perfil === "verificado")) &&
         (tipo === "todos" || (tipo === "conducen") === D.conduce(p));
     }).sort(function (a, b) { return b.pct - a.pct; });
     todos("[data-tipo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-tipo") === tipo)); });
     poner("[data-total]", l.length === 1 ? "1 persona compatible" : l.length + " personas compatibles" + (l.length ? ", de más a menos" : ""));
     $("[data-lista]").innerHTML = l.map(tarjeta).join("");
-    var fav = D.compatibles.filter(function (c) { return CC.favoritos().indexOf(c.persona) !== -1; });
+    var fav = D.compatibles.filter(function (c) { return CC.visible(c.persona) && CC.favoritos().indexOf(c.persona) !== -1; });
     $("[data-habituales]").innerHTML = fav.length ? fav.map(tarjeta).join("") : '<div class="c-empty-state"><p>Todavía no has guardado a nadie. Pulsa la estrella de una persona para tenerla a mano.</p></div>';
   }
+  CC.opcionMujeres(sw, $("[data-aviso-mujeres]"), function () {
+    pintar();
+    TADUI.toast(sw.checked ? "Tus viajes confirmados no cambian." : "Vuelves a ver a todas las personas compatibles.", { titulo: sw.checked ? "Solo entre mujeres" : "Filtro desactivado" });
+  });
+  document.addEventListener("cc:perfil", pintar);
   pintar();
   todos("[data-tipo]").forEach(function (b) { b.addEventListener("click", function () { tipo = b.getAttribute("data-tipo"); pintar(); }); });
-  sw.addEventListener("change", function () {
-    CC.guardar("mujeres", sw.checked); pintar();
-    TADUI.toast(sw.checked ? "Solo verás a otras mujeres, y solo ellas te verán. Tus viajes confirmados no cambian." : "Vuelves a ver a todas las personas compatibles.", { titulo: sw.checked ? "Solo entre mujeres" : "Filtro desactivado" });
-  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-fav]");
     if (!b) return;

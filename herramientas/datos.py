@@ -219,7 +219,7 @@ def main():
     check(any(f.get("reserva") == D["meta"]["reservaReferencia"] for f in D["facturas"]), "Falta el recibo de la reserva de referencia.")
 
     # --- Pantallas ---
-    check(len(D["pantallas"]) == 42, f"Hay {len(D['pantallas'])} pantallas en la lista; el inventario tiene 42 (30 del brief y 12 de coche compartido).")
+    check(len(D["pantallas"]) == 44, f"Hay {len(D['pantallas'])} pantallas en la lista; el inventario tiene 44 (30 del brief y 14 de coche compartido).")
 
     # --- Coche compartido (módulo complementario) ---
     texto_cc = (DATA.parent / "datos" / "coche-compartido.js").read_text(encoding="utf-8")
@@ -234,6 +234,23 @@ def main():
         if "ocupadas" in c:
             check(c["ocupadas"] < per[c["persona"]]["coche"]["plazas"], f"Coche compartido: {c['persona']} no tiene plazas libres.")
     check(all(per[i]["genero"] == "mujer" for i in C["soloMujeres"]), "Coche compartido: la opción entre mujeres incluye a un hombre.")
+    check(all(per[i]["perfil"] == "verificado" for i in C["soloMujeres"]), "Coche compartido: la opción entre mujeres incluye un perfil sin verificar.")
+    G = C["gestion"]
+    gp = G["personas"]
+    check(gp["verificadas"] + gp["revision"] + gp["sinVerificar"] == gp["total"], "Coche compartido: los perfiles no suman el total.")
+    check(len(G["revisiones"]) == gp["revision"], "Coche compartido: las revisiones pendientes no coinciden con la lista.")
+    for r in G["revisiones"]:
+        check(r["nombre"] not in propios, f"Coche compartido: {r['nombre']} ya existe en el transporte a demanda.")
+    for m in G["meses"]:
+        check(m["realizados"] <= m["registrados"] and m["realizados"] <= m["pasajeros"], f"Coche compartido: el mes {m['mes']} no cuadra.")
+    gv = {v["id"]: v for v in G["viajes"]}
+    for v in gv.values():
+        check(len(v["km"]) == len(v["con"]) and "coche" in per[v["conduce"]], f"Coche compartido: {v['id']} mal formado en la gestión.")
+    for v in C["historial"]:
+        g = gv.get(v["id"])
+        if g:
+            ocupantes = {g["conduce"], *g["con"]} - {C["yo"]}
+            check((g["fecha"], g["hora"], g["estado"]) == (v["fecha"], v["hora"], v["estado"]) and ocupantes == set(v["con"]), f"Coche compartido: {v['id']} es distinto en la app y en la gestión.")
     for v in C["historial"]:
         check(set(v["con"]) <= set(per), f"Coche compartido: {v['id']} nombra a alguien que no existe.")
         check(v["rol"] != "conductora" or len(v["kmPasajeros"]) == len(v["con"]), f"Coche compartido: {v['id']} no tiene un recorrido por pasajero.")

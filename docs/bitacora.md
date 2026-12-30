@@ -88,3 +88,9 @@
 ## 2026-12-30 — Coche compartido (Guillermo, a través de Matías)
 - Nueva app complementaria en `tad-mockup/coche-compartido/`: 12 pantallas, con acceso desde la portada, el acceso y el menú de páginas. Requisitos, pantallas y supuestos en `docs/coche-compartido.md`.
 - Color verde azulado para distinguirla del transporte a demanda. Importes de ejemplo, a la espera de las reglas del AUF.
+
+## 2026-12-30 — Coche compartido: ajustes de Matías
+- Chat: el móvil del conductor va en oscuro y el de la viajera en claro.
+- Nueva pantalla de verificación del perfil, que habilita la opción solo entre mujeres.
+- Nuevo panel de la administración: `admin/coche-compartido.html`.
+- Se quita del coche compartido todo lo que llevaba al transporte a demanda: son públicos distintos. Matías aclara que el transporte a demanda será gratuito y con carga social; la maqueta de ese servicio todavía muestra tarifas y pagos (pendiente de decidir).

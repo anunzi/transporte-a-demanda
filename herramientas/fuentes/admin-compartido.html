@@ -1,0 +1,194 @@
+<!--SIN-MAPA-->
+<!--ACCIONES-->
+<a class="c-btn c-btn--secondary" href="../coche-compartido/inicio.html">{{i:coche}} Ver la app</a>
+<button class="c-btn c-btn--primary" type="button" data-toast="El informe de marzo se ha descargado en Excel." data-toast-title="Informe descargado">{{i:descargar}} Descargar informe</button>
+<!--MAIN-->
+<div class="c-tabs" role="tablist" aria-label="Gestión del coche compartido" style="margin-bottom:var(--sp-5)">
+  <button class="c-tabs__tab" type="button" role="tab" id="t-resumen" aria-controls="p-resumen" aria-selected="true">Resumen</button>
+  <button class="c-tabs__tab" type="button" role="tab" id="t-perfiles" aria-controls="p-perfiles" aria-selected="false">Perfiles <span class="c-tabs__count" data-n-perfiles></span></button>
+  <button class="c-tabs__tab" type="button" role="tab" id="t-viajes" aria-controls="p-viajes" aria-selected="false">Viajes</button>
+  <button class="c-tabs__tab" type="button" role="tab" id="t-incidencias" aria-controls="p-incidencias" aria-selected="false">Incidencias <span class="c-tabs__count" data-n-incidencias></span></button>
+  <button class="c-tabs__tab" type="button" role="tab" id="t-reglas" aria-controls="p-reglas" aria-selected="false">Reglas e incentivos</button>
+</div>
+
+<div role="tabpanel" id="p-resumen" aria-labelledby="t-resumen">
+  <div class="bo-grid bo-grid--kpis" id="kpis"></div>
+  <div class="bo-grid bo-grid--2" style="margin-top:var(--sp-6);align-items:start">
+    <section class="c-card" aria-labelledby="t-evolucion">
+      <div class="c-card__header"><h2 class="c-card__title" id="t-evolucion">Viajes y pasajeros por mes</h2></div>
+      <div class="c-card__body"><div id="graf-meses"></div></div>
+    </section>
+    <section class="c-card" aria-labelledby="t-dinero">
+      <div class="c-card__header"><h2 class="c-card__title" id="t-dinero">Incentivos del AUF</h2><span class="u-small u-muted" data-mes></span></div>
+      <div class="c-card__body"><dl class="c-datalist" id="dinero"></dl><p class="u-small u-muted" style="margin:var(--sp-4) 0 0">Importes de ejemplo, hasta tener las reglas del AUF.</p></div>
+    </section>
+  </div>
+</div>
+
+<div role="tabpanel" id="p-perfiles" aria-labelledby="t-perfiles" hidden>
+  <div class="bo-grid bo-grid--kpis" id="kpis-perfiles"></div>
+  <h2 style="margin:var(--sp-6) 0 var(--sp-3)">Pendientes de verificar</h2>
+  <div class="c-table-wrap"><table class="c-table">
+    <caption class="u-visually-hidden">Perfiles que esperan verificación</caption>
+    <thead><tr><th scope="col">Persona</th><th scope="col">Núcleo</th><th scope="col">Recibido</th><th scope="col">Solicita</th><th scope="col"><span class="u-visually-hidden">Acción</span></th></tr></thead>
+    <tbody id="cola"></tbody>
+  </table></div>
+  <h2 style="margin:var(--sp-6) 0 var(--sp-3)">Con más actividad</h2>
+  <div class="c-table-wrap"><table class="c-table">
+    <caption class="u-visually-hidden">Personas con más actividad</caption>
+    <thead><tr><th scope="col">Persona</th><th scope="col">Núcleo</th><th scope="col">Papel</th><th scope="col" class="is-num">Viajes</th><th scope="col" class="is-num">Valoración</th><th scope="col">Perfil</th></tr></thead>
+    <tbody id="personas"></tbody>
+  </table></div>
+</div>
+
+<div role="tabpanel" id="p-viajes" aria-labelledby="t-viajes" hidden>
+  <div class="bo-toolbar"><label class="u-small" for="filtro-estado">Estado</label><select class="c-select" id="filtro-estado" style="width:auto"><option value="">Todos</option><option>Confirmado</option><option>Realizado</option><option>Cancelado</option></select></div>
+  <div class="c-table-wrap"><table class="c-table">
+    <caption class="u-visually-hidden">Viajes recientes de coche compartido</caption>
+    <thead><tr><th scope="col">Viaje</th><th scope="col">Fecha</th><th scope="col">Conduce</th><th scope="col">Pasajeros</th><th scope="col" class="is-num">Aportaciones</th><th scope="col" class="is-num">Incentivos</th><th scope="col">Estado</th></tr></thead>
+    <tbody id="viajes"></tbody>
+  </table></div>
+  <p class="u-small u-muted">El incentivo se genera cuando conductor y pasajero confirman el viaje. No se pueden añadir viajes después.</p>
+</div>
+
+<div role="tabpanel" id="p-incidencias" aria-labelledby="t-incidencias" hidden>
+  <div class="c-table-wrap"><table class="c-table">
+    <caption class="u-visually-hidden">Incidencias de uso y seguridad</caption>
+    <thead><tr><th scope="col">Referencia</th><th scope="col">Fecha</th><th scope="col">Tipo</th><th scope="col">Qué ha pasado</th><th scope="col">Estado</th><th scope="col"><span class="u-visually-hidden">Acción</span></th></tr></thead>
+    <tbody id="incidencias"></tbody>
+  </table></div>
+</div>
+
+<div role="tabpanel" id="p-reglas" aria-labelledby="t-reglas" hidden>
+  <div class="c-alert c-alert--warning" style="margin-bottom:var(--sp-5)"><div class="c-alert__body"><strong class="c-alert__title">Valores de ejemplo</strong>Faltan las reglas aprobadas por el AUF.</div></div>
+  <div class="bo-grid bo-grid--2" style="align-items:start">
+    <form class="c-card" id="form-reglas"><div class="c-card__header"><h2 class="c-card__title">Reglas</h2></div><div class="c-card__body">
+      <div class="c-field"><label class="c-field__label" for="r-km">Aportación del pasajero (€ por km)</label><input class="c-input" type="number" id="r-km" min="0" step="0.01" data-regla="aportacionKm"></div>
+      <div class="c-field"><label class="c-field__label" for="r-pct">Parte que cubre el AUF (%)</label><input class="c-input" type="number" id="r-pct" min="0" max="100" step="5" data-regla="incentivoPasajeroPct"></div>
+      <div class="c-field"><label class="c-field__label" for="r-con">Incentivo al conductor (€ por viaje)</label><input class="c-input" type="number" id="r-con" min="0" step="0.1" data-regla="incentivoConductorViaje"></div>
+      <div class="c-field"><label class="c-field__label" for="r-can">Cancelación sin coste (minutos antes)</label><input class="c-input" type="number" id="r-can" min="0" step="15" data-regla="cancelacionSinCosteMin"></div>
+      <div class="c-field"><label class="c-field__label" for="r-max">Pasajeros por coche, como máximo</label><input class="c-input" type="number" id="r-max" min="1" max="4" step="1" data-regla="maxPasajeros"></div>
+      <button class="c-btn c-btn--primary" type="submit">Guardar reglas</button>
+    </div></form>
+    <section class="c-card" aria-labelledby="t-ejemplo"><div class="c-card__header"><h2 class="c-card__title" id="t-ejemplo">Cómo queda un viaje</h2><span class="u-small u-muted" id="ejemplo-km"></span></div>
+      <div class="c-card__body"><dl class="c-datalist" id="ejemplo" aria-live="polite"></dl></div></section>
+  </div>
+</div>
+
+<div class="c-modal" id="modal-perfil" role="dialog" aria-modal="true" aria-labelledby="modal-perfil-t">
+  <div class="c-modal__dialog">
+    <div class="c-modal__header"><h2 class="c-modal__title" id="modal-perfil-t">Verificar perfil</h2><button class="c-btn c-btn--ghost c-btn--icon c-btn--sm" type="button" data-close aria-label="Cerrar">{{i:cerrar}}</button></div>
+    <div class="c-modal__body">
+      <p style="margin-top:0"><strong id="mp-nombre"></strong><br><span class="u-muted" id="mp-pide"></span></p>
+      <div style="display:grid;gap:var(--sp-3)" id="mp-pasos">
+        <label class="c-checkbox"><input type="checkbox"> El documento está vigente y se lee bien</label>
+        <label class="c-checkbox"><input type="checkbox"> La foto corresponde a la persona del documento</label>
+        <label class="c-checkbox" id="mp-mujeres"><input type="checkbox"> El documento acredita que puede usar la opción entre mujeres</label>
+      </div>
+    </div>
+    <div class="c-modal__footer"><button class="c-btn c-btn--secondary" type="button" id="mp-otra">Pedir otra foto</button><button class="c-btn c-btn--primary" type="button" id="mp-ok" disabled>Verificar perfil</button></div>
+  </div>
+</div>
+<script defer src="../js/datos/coche-compartido.js"></script>
+<!--SCRIPT-->
+document.addEventListener("DOMContentLoaded", function () {
+  var f = TAD.fmt, h = f.html, D = TAD.compartido, G = D.gestion;
+  function $(id) { return document.getElementById(id); }
+  function todos(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function kpi(et, v, nota) { return '<div class="c-kpi"><span class="c-kpi__label">' + et + '</span><span class="c-kpi__value">' + v + '</span><div class="c-kpi__foot"><span class="c-kpi__delta c-kpi__delta--flat">' + nota + "</span></div></div>"; }
+  var TONO = { Realizado: "success", Confirmado: "info", Cancelado: "neutral", Resuelta: "success", Pendiente: "warning", "En revisión": "warning", Verificado: "success", "Sin verificar": "neutral" };
+  function estado(e) { return '<span class="c-badge c-badge--' + TONO[e] + '">' + h(e) + "</span>"; }
+  function filas(pares) { return pares.map(function (x) { return "<dt>" + h(x[0]) + "</dt><dd>" + x[1] + "</dd>"; }).join(""); }
+
+  // ---------- Resumen: último mes cerrado ----------
+  var m = G.meses[G.meses.length - 1], inc = D.incentivos(m.km, m.realizados), ap = D.precio(m.km);
+  todos("[data-mes]").forEach(function (el) { el.textContent = f.mes(m.mes); });
+  $("kpis").innerHTML = kpi("Viajes realizados", f.numero(m.realizados), "de " + f.numero(m.registrados) + " registrados en " + f.mes(m.mes)) +
+    kpi("Pasajeros", f.numero(m.pasajeros), f.numero(m.pasajeros / m.realizados, 1) + " por coche, sin contar al conductor") +
+    kpi("Kilómetros compartidos", f.numero(m.km), "suma de todos los pasajeros") +
+    kpi("Incentivos del AUF", f.euros(inc.total), f.euros(inc.total / m.pasajeros) + " por pasajero");
+  TADGrafico.barras("#graf-meses", { titulo: "Viajes y pasajeros por mes", descripcion: "Viajes realizados y pasajeros de coche compartido por mes.",
+    etiquetas: G.meses.map(function (x) { return f.mes(x.mes); }),
+    series: [{ nombre: "Viajes", valores: G.meses.map(function (x) { return x.realizados; }), color: "--chart-5" }, { nombre: "Pasajeros", valores: G.meses.map(function (x) { return x.pasajeros; }), color: "--chart-1" }] });
+  $("dinero").innerHTML = filas([["Aportaciones de los viajes", f.euros(ap.aportacion)], ["Pagado por los pasajeros", f.euros(ap.paga)], ["Incentivo a pasajeros", f.euros(inc.pasajeros)], ["Incentivo a conductores", f.euros(inc.conductores)], ["Total del AUF", "<strong>" + f.euros(inc.total) + "</strong>"]]);
+
+  // ---------- Perfiles ----------
+  var cola = G.revisiones.slice(), n = Object.assign({}, G.personas), actual = null;
+  function perfiles() {
+    $("kpis-perfiles").innerHTML = kpi("Personas", f.numero(n.total), "con cuenta activa") + kpi("Verificadas", f.numero(n.verificadas), f.porcentaje(Math.round(100 * n.verificadas / n.total)) + " del total") +
+      kpi("Sin verificar", f.numero(n.sinVerificar), "no pueden activar la opción entre mujeres") + kpi("Solo entre mujeres", f.numero(n.soloMujeres), "la tienen activada");
+    todos("[data-n-perfiles]").forEach(function (el) { el.textContent = cola.length; });
+    $("cola").innerHTML = cola.length ? cola.map(function (r) {
+      return "<tr><td><strong>" + h(r.nombre) + "</strong></td><td>" + h(r.nucleo) + "</td><td>" + f.fechaCorta(r.fecha) + " · " + r.hora + "</td><td>" + h(r.pide) + '</td><td class="is-num"><button class="c-btn c-btn--secondary c-btn--sm" type="button" data-revisar="' + r.id + '" aria-label="' + h("Revisar a " + r.nombre) + '">Revisar</button></td></tr>';
+    }).join("") : '<tr><td colspan="5">No queda ningún perfil por verificar.</td></tr>';
+  }
+  perfiles();
+  var PAPEL = { ambos: "Conduce y viaja", conductor: "Conduce", pasajero: "Viaja" }, PERFIL = { verificado: "Verificado", revision: "En revisión", sin: "Sin verificar" };
+  $("personas").innerHTML = D.personas.slice().sort(function (a, b) { return b.viajes - a.viajes; }).map(function (p) {
+    return "<tr><td><strong>" + h(p.nombre) + "</strong></td><td>" + h(p.nucleo) + "</td><td>" + PAPEL[p.rol] + '</td><td class="is-num">' + p.viajes + '</td><td class="is-num">' + f.numero(p.valoracion, 1) + "</td><td>" + estado(PERFIL[p.perfil]) + "</td></tr>";
+  }).join("");
+  function casillas() { return todos("#mp-pasos label:not([hidden]) input"); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-revisar]");
+    if (!b) return;
+    actual = cola.filter(function (r) { return r.id === b.getAttribute("data-revisar"); })[0];
+    $("mp-nombre").textContent = actual.nombre;
+    $("mp-pide").textContent = "Solicita: " + actual.pide;
+    $("mp-mujeres").hidden = actual.pide !== "Solo entre mujeres";
+    todos("#mp-pasos input").forEach(function (c) { c.checked = false; });
+    $("mp-ok").disabled = true;
+    TADUI.abrir("modal-perfil", b);
+  });
+  $("mp-pasos").addEventListener("change", function () { $("mp-ok").disabled = !casillas().every(function (c) { return c.checked; }); });
+  function resolver(ok) {
+    cola = cola.filter(function (r) { return r !== actual; });
+    n.revision--; if (ok) n.verificadas++; else n.sinVerificar++;
+    TADUI.cerrar(); perfiles();
+    TADUI.toast(ok ? "Hemos avisado a " + actual.nombre + " en la aplicación." : "Hemos pedido otra foto a " + actual.nombre + ".", { titulo: ok ? "Perfil verificado" : "Foto solicitada" });
+  }
+  $("mp-ok").addEventListener("click", function () { resolver(true); });
+  $("mp-otra").addEventListener("click", function () { resolver(false); });
+
+  // ---------- Viajes ----------
+  function viajes() {
+    var e = $("filtro-estado").value;
+    $("viajes").innerHTML = G.viajes.filter(function (v) { return !e || v.estado === e; }).map(function (v) {
+      var hecho = v.estado === "Realizado", a = D.abono(v.km), pas = v.km.reduce(function (s, k) { return s + D.precio(k).incentivo; }, 0);
+      return "<tr><td style=\"white-space:nowrap\">" + v.id + "</td><td>" + f.fechaCorta(v.fecha) + " · " + v.hora + " · " + v.sentido + "</td><td>" + h(D.persona(v.conduce).nombre) + "</td><td>" + v.con.map(function (i) { return h(D.persona(i).nombre); }).join("<br>") +
+        '</td><td class="is-num">' + (hecho ? f.euros(a.aportaciones) : "—") + '</td><td class="is-num">' + (hecho ? f.euros(pas + a.incentivo) : "—") + "</td><td>" + estado(v.estado) + "</td></tr>";
+    }).join("");
+  }
+  viajes();
+  $("filtro-estado").addEventListener("change", viajes);
+
+  // ---------- Incidencias ----------
+  var lista = G.incidencias.map(function (i) { return Object.assign({}, i); });
+  function incidencias() {
+    todos("[data-n-incidencias]").forEach(function (el) { el.textContent = lista.filter(function (i) { return i.estado !== "Resuelta"; }).length; });
+    $("incidencias").innerHTML = lista.map(function (i) {
+      return "<tr><td>" + i.id + "</td><td>" + f.fechaCorta(i.fecha) + "</td><td>" + h(i.tipo) + "</td><td>" + h(i.texto) + "</td><td>" + estado(i.estado) + '</td><td class="is-num">' + (i.estado === "Resuelta" ? "" : '<button class="c-btn c-btn--secondary c-btn--sm" type="button" data-resolver="' + i.id + '" aria-label="Marcar ' + i.id + ' como resuelta">Marcar resuelta</button>') + "</td></tr>";
+    }).join("");
+  }
+  incidencias();
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-resolver]");
+    if (!b) return;
+    var i = lista.filter(function (x) { return x.id === b.getAttribute("data-resolver"); })[0];
+    i.estado = "Resuelta"; incidencias();
+    TADUI.toast(i.id + " queda resuelta. Hemos avisado a quien la comunicó.", { titulo: "Incidencia resuelta" });
+  });
+
+  // ---------- Reglas: el ejemplo se recalcula al escribir ----------
+  var KM = D.trayecto.km, campos = todos("[data-regla]");
+  campos.forEach(function (c) { c.value = D.reglas[c.getAttribute("data-regla")]; });
+  $("ejemplo-km").textContent = f.km(KM) + ", un pasajero";
+  function ejemplo() {
+    var r = {}; campos.forEach(function (c) { r[c.getAttribute("data-regla")] = Number(c.value) || 0; });
+    var a = KM * r.aportacionKm, i = a * r.incentivoPasajeroPct / 100;
+    $("ejemplo").innerHTML = filas([["Aportación al viaje", f.euros(a)], ["Paga el pasajero", f.euros(a - i)], ["Recibe el conductor", f.euros(a + r.incentivoConductorViaje)], ["Pone el AUF", "<strong>" + f.euros(i + r.incentivoConductorViaje) + "</strong>"]]);
+  }
+  ejemplo();
+  campos.forEach(function (c) { c.addEventListener("input", ejemplo); });
+  $("form-reglas").addEventListener("submit", function (e) { e.preventDefault(); TADUI.toast("Se aplican solo a los viajes que se confirmen a partir de ahora.", { titulo: "Reglas guardadas" }); });
+});
+<!--FIN-->

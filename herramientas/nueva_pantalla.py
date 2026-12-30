@@ -52,7 +52,7 @@ def main():
     plantilla = (RAIZ / "control" / "_plantilla.html").read_text(encoding="utf-8")
 
     html = plantilla
-    html = html.replace("<title>TÍTULO DE LA PANTALLA · Plataforma Digital TAD</title>", f"<title>{p['nombre']} · Plataforma Digital TAD</title>")
+    html = html.replace("<title>TÍTULO DE LA PANTALLA · arraigIA</title>", f"<title>{p['nombre']} · arraigIA</title>")
     html = re.sub(r"<!--\s*PLANTILLA DEL BACKOFFICE.*?-->\n", "", html, flags=re.S)
     html = html.replace('data-module="control" data-page="control-mapa"', f'data-module="{p["modulo"]}" data-page="{pid}"')
     html = html.replace('<span class="bo-pagehead__module">' + iconos.icono("mapa") + " Centro de control</span>",

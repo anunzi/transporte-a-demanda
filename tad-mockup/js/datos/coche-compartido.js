@@ -31,13 +31,13 @@
     {"id": "poligono", "nombre": "Polígono El Río (Santa Olalla)", "coord": [40.8662, -3.5522]}
   ],
   "personas": [
-    {"id": "cc1", "nombre": "Laura Benito Sanz", "genero": "mujer", "nucleo": "Robledillo", "rol": "ambos", "correo": "laura.benito@ejemplo.es", "telefono": "6XX XXX 482", "valoracion": 4.9, "viajes": 38, "coche": {"modelo": "Utilitario blanco", "matricula": "0418 LBS", "plazas": 3}},
-    {"id": "cc2", "nombre": "Marcos Villar Peña", "genero": "hombre", "nucleo": "La Dehesa", "rol": "conductor", "valoracion": 4.8, "viajes": 64, "color": "orange", "coche": {"modelo": "Familiar azul", "matricula": "0927 MVP", "plazas": 3}},
-    {"id": "cc3", "nombre": "Nerea Campos León", "genero": "mujer", "nucleo": "Robledillo", "rol": "pasajero", "valoracion": 4.7, "viajes": 21, "color": "purple"},
-    {"id": "cc4", "nombre": "Sonia Prieto Mora", "genero": "mujer", "nucleo": "Puente Viejo", "rol": "conductor", "valoracion": 4.9, "viajes": 45, "color": "green", "coche": {"modelo": "Compacto rojo", "matricula": "0356 SPM", "plazas": 3}},
-    {"id": "cc5", "nombre": "Rubén Aguado Rey", "genero": "hombre", "nucleo": "El Chaparral", "rol": "pasajero", "valoracion": 4.6, "viajes": 9, "color": "orange"},
-    {"id": "cc6", "nombre": "Elena Fuentes Marín", "genero": "mujer", "nucleo": "Valdecerro", "rol": "pasajero", "valoracion": 5, "viajes": 27, "color": "purple"},
-    {"id": "cc7", "nombre": "Hugo Lorente Díaz", "genero": "hombre", "nucleo": "Robledillo", "rol": "conductor", "valoracion": 4.5, "viajes": 12, "coche": {"modelo": "Berlina gris", "matricula": "0781 HLD", "plazas": 3}}
+    {"id": "cc1", "perfil": "verificado", "nombre": "Laura Benito Sanz", "genero": "mujer", "nucleo": "Robledillo", "rol": "ambos", "correo": "laura.benito@ejemplo.es", "telefono": "6XX XXX 482", "valoracion": 4.9, "viajes": 38, "coche": {"modelo": "Utilitario blanco", "matricula": "0418 LBS", "plazas": 3}},
+    {"id": "cc2", "perfil": "verificado", "nombre": "Marcos Villar Peña", "genero": "hombre", "nucleo": "La Dehesa", "rol": "conductor", "valoracion": 4.8, "viajes": 64, "color": "orange", "coche": {"modelo": "Familiar azul", "matricula": "0927 MVP", "plazas": 3}},
+    {"id": "cc3", "perfil": "verificado", "nombre": "Nerea Campos León", "genero": "mujer", "nucleo": "Robledillo", "rol": "pasajero", "valoracion": 4.7, "viajes": 21, "color": "purple"},
+    {"id": "cc4", "perfil": "verificado", "nombre": "Sonia Prieto Mora", "genero": "mujer", "nucleo": "Puente Viejo", "rol": "conductor", "valoracion": 4.9, "viajes": 45, "color": "green", "coche": {"modelo": "Compacto rojo", "matricula": "0356 SPM", "plazas": 3}},
+    {"id": "cc5", "perfil": "revision", "nombre": "Rubén Aguado Rey", "genero": "hombre", "nucleo": "El Chaparral", "rol": "pasajero", "valoracion": 4.6, "viajes": 9, "color": "orange"},
+    {"id": "cc6", "perfil": "verificado", "nombre": "Elena Fuentes Marín", "genero": "mujer", "nucleo": "Valdecerro", "rol": "pasajero", "valoracion": 5, "viajes": 27, "color": "purple"},
+    {"id": "cc7", "perfil": "sin", "nombre": "Hugo Lorente Díaz", "genero": "hombre", "nucleo": "Robledillo", "rol": "conductor", "valoracion": 4.5, "viajes": 12, "coche": {"modelo": "Berlina gris", "matricula": "0781 HLD", "plazas": 3}}
   ],
   "favoritos": ["cc2", "cc6"],
   "soloMujeres": ["cc4"],
@@ -95,7 +95,34 @@
   ],
   "incidencias": [
     {"id": "CCI-0037", "fecha": "2026-04-09", "tipo": "Uso de la aplicación", "texto": "El aviso de salida llegó tarde", "estado": "Resuelta"}
-  ]
+  ],
+  "gestion": {
+    "meses": [
+      {"mes": "2026-01", "registrados": 480, "realizados": 446, "pasajeros": 669, "km": 7360},
+      {"mes": "2026-02", "registrados": 540, "realizados": 505, "pasajeros": 770, "km": 8470},
+      {"mes": "2026-03", "registrados": 620, "realizados": 584, "pasajeros": 908, "km": 9990}
+    ],
+    "personas": {"total": 214, "verificadas": 168, "revision": 3, "sinVerificar": 43, "soloMujeres": 31},
+    "revisiones": [
+      {"id": "cv1", "nombre": "Inés Carrasco Vega", "nucleo": "Robledillo", "fecha": "2026-04-14", "hora": "08:52", "pide": "Solo entre mujeres"},
+      {"id": "cv2", "nombre": "Rubén Aguado Rey", "nucleo": "El Chaparral", "fecha": "2026-04-13", "hora": "19:20", "pide": "Perfil verificado"},
+      {"id": "cv3", "nombre": "Paula Otero Luna", "nucleo": "Valdecerro", "fecha": "2026-04-13", "hora": "17:05", "pide": "Solo entre mujeres"}
+    ],
+    "viajes": [
+      {"id": "CC-2026-01873", "fecha": "2026-04-14", "hora": "15:10", "sentido": "Vuelta", "conduce": "cc2", "con": ["cc1", "cc3"], "km": [14, 14], "estado": "Confirmado"},
+      {"id": "CC-2026-01863", "fecha": "2026-04-14", "hora": "07:30", "sentido": "Ida", "conduce": "cc4", "con": ["cc6"], "km": [6], "estado": "Realizado"},
+      {"id": "CC-2026-01861", "fecha": "2026-04-14", "hora": "07:25", "sentido": "Ida", "conduce": "cc2", "con": ["cc1", "cc3"], "km": [14, 14], "estado": "Realizado"},
+      {"id": "CC-2026-01844", "fecha": "2026-04-13", "hora": "15:10", "sentido": "Vuelta", "conduce": "cc2", "con": ["cc1", "cc3"], "km": [14, 14], "estado": "Realizado"},
+      {"id": "CC-2026-01790", "fecha": "2026-04-09", "hora": "15:10", "sentido": "Vuelta", "conduce": "cc1", "con": ["cc6"], "km": [6], "estado": "Realizado"},
+      {"id": "CC-2026-01755", "fecha": "2026-04-08", "hora": "07:50", "sentido": "Ida", "conduce": "cc7", "con": ["cc1"], "km": [14], "estado": "Cancelado"}
+    ],
+    "incidencias": [
+      {"id": "CCI-0036", "fecha": "2026-04-08", "tipo": "Seguridad", "texto": "Conducción peligrosa", "estado": "En revisión"},
+      {"id": "CCI-0035", "fecha": "2026-04-07", "tipo": "Uso de la aplicación", "texto": "Error en un abono", "estado": "Pendiente"},
+      {"id": "CCI-0037", "fecha": "2026-04-09", "tipo": "Uso de la aplicación", "texto": "El aviso de salida llegó tarde", "estado": "Resuelta"},
+      {"id": "CCI-0034", "fecha": "2026-04-06", "tipo": "Seguridad", "texto": "El coche no coincidía con el de la app", "estado": "Resuelta"}
+    ]
+  }
 }/*DATOS-FIN*/;
 
   function porId(lista, id) { return lista.filter(function (x) { return x.id === id; })[0]; }
@@ -122,6 +149,12 @@
   D.movimiento = function (v) {
     if (v.estado !== "Realizado") return 0;
     return v.rol === "conductora" ? D.abono(v.kmPasajeros).total : -D.precio(v.km).paga;
+  };
+
+  /** Incentivos que financia el AUF en un conjunto de viajes (km sumados de todos los pasajeros). */
+  D.incentivos = function (kmPasajeros, viajes) {
+    var p = D.precio(kmPasajeros).incentivo, c = redondear(viajes * D.reglas.incentivoConductorViaje);
+    return { pasajeros: p, conductores: c, total: redondear(p + c) };
   };
 
   window.TAD.compartido = D;

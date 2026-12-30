@@ -18,7 +18,7 @@
   }
 
   var ESTADOS = { Aceptada: "success", Confirmado: "success", Realizado: "success", Resuelta: "success", Pendiente: "warning", Enviada: "warning",
-    Cancelada: "neutral", Cancelado: "neutral", Rechazada: "neutral", "No viajas": "neutral", "Sin compañía": "info" };
+    Cancelada: "neutral", Cancelado: "neutral", Rechazada: "neutral", "No viajas": "neutral", "Sin compañía": "info", "Recibida": "info", "En revisión": "warning", "Perfil verificado": "success", "Sin verificar": "neutral" };
 
   var CC = {
     leer: leer, guardar: guardar,
@@ -52,6 +52,29 @@
       if (D.miCoche.pendientes.indexOf(id) !== -1) inicial[id] = "Pendiente";
       return leer("sol-" + id, inicial[id] || null);
     },
+    /** Verificación del perfil de Laura: «sin», «revision» o «verificado». Habilita la opción entre mujeres. */
+    perfil: function () { return leer("perfil", D.persona(D.yo).perfil); },
+    verificado: function () { return CC.perfil() === "verificado"; },
+    nombrePerfil: function (e) { return { sin: "Sin verificar", revision: "En revisión", verificado: "Perfil verificado" }[e]; },
+    pedirRevision: function () { guardar("perfil", "revision"); esperarRevision(); },
+    /** Quien solo viaja entre mujeres no aparece hasta que el perfil está verificado. */
+    visible: function (id) { return D.soloMujeres.indexOf(id) === -1 || CC.verificado(); },
+    /** Interruptor «solo entre mujeres»: bloqueado sin perfil verificado, con el motivo y el enlace. */
+    opcionMujeres: function (sw, aviso, alCambiar) {
+      function pintar() {
+        var e = CC.perfil();
+        sw.disabled = !CC.verificado();
+        sw.checked = CC.verificado() && leer("mujeres", false);
+        aviso.innerHTML = e === "verificado" ? "Solo verás a otras mujeres con el perfil verificado, y solo ellas te verán."
+          : e === "revision" ? "Estamos revisando tu perfil. Te avisaremos cuando puedas activarla."
+          : 'Para activarla, <a href="verificacion.html">verifica tu perfil</a>.';
+      }
+      pintar();
+      sw.addEventListener("change", function () { guardar("mujeres", sw.checked); if (alCambiar) alCambiar(); });
+      document.addEventListener("cc:perfil", pintar);
+    },
+    /** Alta nueva: se olvida lo tocado antes en la demostración. */
+    reiniciar: function () { memoria = {}; guardar("perfil", "sin"); },
     ponerSolicitud: function (id, e) { guardar("sol-" + id, e); },
     /** Desglose de precio (pasajero) o de abono (conductora). */
     desglose: function (filas, totalTexto, total) {
@@ -82,5 +105,15 @@
       return m;
     }
   };
+  // En la maqueta, la revisión del perfil se resuelve sola a los pocos segundos
+  function esperarRevision() {
+    setTimeout(function () {
+      if (CC.perfil() !== "revision") return;
+      guardar("perfil", "verificado");
+      document.dispatchEvent(new CustomEvent("cc:perfil"));
+      TADUI.toast("Ya puedes activar la opción de viajar solo entre mujeres.", { titulo: "Perfil verificado" });
+    }, 4500);
+  }
+  if (CC.perfil() === "revision") esperarRevision();
   window.CC = CC;
 })();

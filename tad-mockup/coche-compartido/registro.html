@@ -33,7 +33,7 @@
         <div class="app-content cc-pila">
           <form data-stepper novalidate id="alta">
             <ol class="c-stepper" aria-label="Pasos del alta" style="margin-bottom:var(--sp-5)">
-              <li class="c-stepper__step">Cuenta</li><li class="c-stepper__step">Verificar</li><li class="c-stepper__step">Tu papel</li><li class="c-stepper__step">Preferencias</li>
+              <li class="c-stepper__step">Cuenta</li><li class="c-stepper__step">Verificar</li><li class="c-stepper__step">Tu papel</li><li class="c-stepper__step">Perfil</li>
             </ol>
             <section data-step class="cc-pila">
               <h2 style="margin:0">Tus datos de contacto</h2>
@@ -69,14 +69,16 @@
               <button class="c-btn c-btn--primary c-btn--lg c-btn--block" type="button" data-step-next>Continuar</button>
             </section>
             <section data-step class="cc-pila" hidden>
-              <h2 style="margin:0">Últimos detalles</h2>
+              <h2 style="margin:0">Verifica tu perfil</h2>
+              <p class="u-muted" style="margin:0">Con tu documento de identidad y una foto. Tarda un par de minutos.</p>
               <div class="c-card"><div class="cc-cuerpo">
-                <label class="c-switch"><input type="checkbox" role="switch" data-mujeres> <strong>Viajar solo entre mujeres</strong></label>
-                <p class="u-small u-muted">Opción para mujeres. Solo verás a otras mujeres, y solo ellas te verán. Puedes cambiarlo cuando quieras.</p>
+                <div class="cc-fila cc-fila--inicio"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="cc-fila__texto"><strong>Más confianza</strong><span class="u-small u-muted">Tus compañeros verán que tu perfil está verificado.</span></span></div>
+                <div class="cc-fila cc-fila--inicio"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span><span class="cc-fila__texto"><strong>Viajar solo entre mujeres</strong><span class="u-small u-muted">Opción disponible para mujeres con el perfil verificado.</span></span></div>
               </div></div>
               <label class="c-checkbox"><input type="checkbox" checked> Acepto las normas de convivencia y seguridad</label>
               <label class="c-checkbox"><input type="checkbox" checked> He leído las reglas de aportaciones e incentivos del AUF</label>
-              <button class="c-btn c-btn--primary c-btn--lg c-btn--block" type="submit">Crear mi cuenta</button>
+              <button class="c-btn c-btn--primary c-btn--lg c-btn--block" type="submit" value="verificacion.html">Crear cuenta y verificar</button>
+              <button class="c-btn c-btn--ghost c-btn--block" type="submit" value="trayecto.html">Crear cuenta y verificar más tarde</button>
             </section>
           </form>
         </div>
@@ -100,13 +102,13 @@ document.addEventListener("DOMContentLoaded", function () {
   todos('input[name="rol"]').forEach(function (r) {
     r.addEventListener("change", function () { $("[data-coche]").hidden = r.value === "pasajero"; });
   });
-  $("[data-mujeres]").checked = CC.leer("mujeres", false);
   $("#alta").addEventListener("submit", function (e) {
     e.preventDefault();
     var rol = $('input[name="rol"]:checked').value;
-    CC.guardar("mujeres", $("[data-mujeres]").checked);
+    CC.reiniciar();
+    CC.guardar("papel", rol);
     CC.guardar("rol", rol === "conductor" ? "conductora" : "pasajera");
-    location.href = "trayecto.html";
+    location.href = (e.submitter && e.submitter.value) || "verificacion.html";
   });
   // Al cambiar de paso, volver arriba
   $("#alta").addEventListener("tad:paso", function () { $(".c-phone-frame__content").scrollTop = 0; });

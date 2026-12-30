@@ -108,3 +108,38 @@ body[data-module="compartido"] .c-stepper__step { font-size: var(--fs-12); }
 .cc-compara dt { font-size: var(--fs-14); color: var(--color-text-muted); }
 .cc-compara dd { margin: 0; font-weight: var(--fw-medium); }
 @media (max-width: 720px) { .cc-compara { grid-template-columns: minmax(0, 1fr); } }
+
+/* Chat: el móvil del conductor va en oscuro para distinguirlo del de la viajera */
+.cc-movil { margin: 0; font-size: var(--fs-18); font-weight: var(--fw-semibold); }
+.cc-oscuro {
+  color-scheme: dark;
+  --status-bg: var(--ink-800);
+  --status-fg: var(--surface);
+  --home-indicator: var(--surface);
+  --focus-color: var(--focus-color-on-dark);
+  --color-text: var(--surface);
+  --color-text-muted: var(--ink-300);
+  --color-surface: var(--ink-800);
+  --color-border: var(--ink-700);
+}
+.cc-oscuro .c-phone-frame__screen { background: var(--ink-900); color: var(--surface); }
+.cc-oscuro .c-btn--ghost { color: var(--surface); }
+body[data-module="compartido"] .cc-oscuro .c-btn--ghost:hover { background: var(--on-dark-hover); color: var(--surface); }
+.cc-oscuro .cc-chat__globo { background: var(--ink-700); color: var(--surface); }
+.cc-oscuro .es-mio .cc-chat__globo { background: var(--tad-teal-700); }
+.cc-oscuro .c-input { background: var(--ink-900); border-color: var(--ink-300); color: var(--surface); }
+.cc-oscuro .c-input::placeholder { color: var(--ink-300); }
+.cc-oscuro .c-chip { background: transparent; border-color: var(--ink-300); color: var(--surface); }
+.cc-oscuro .c-chip:hover { background: var(--on-dark-hover); }
+.cc-oscuro .app-tabbar__tab { color: var(--ink-300); }
+.cc-oscuro .app-tabbar__tab:hover { color: var(--surface); }
+.cc-oscuro .app-tabbar__tab[aria-current="page"] { color: var(--tad-teal-100); }
+
+/* Verificación del perfil */
+.c-switch:has(input:disabled) { color: var(--color-text-muted); cursor: not-allowed; }
+.cc-foto { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 64px; padding: var(--sp-3) var(--sp-4); border: var(--bw-strong) dashed var(--color-border-strong); border-radius: var(--r-md); background: var(--color-surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cc-foto:hover { background: var(--tad-teal-100); }
+.cc-foto > span:nth-of-type(2) { flex: 1; }
+.cc-foto strong, .cc-foto small { display: block; }
+.cc-foto small { color: var(--color-text-muted); }
+.cc-foto[aria-pressed="true"] { border-style: solid; border-color: var(--tad-teal-700); background: var(--tad-teal-100); }

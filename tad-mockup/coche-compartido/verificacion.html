@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verificar mi perfil · Coche compartido · arraigIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/layout-mobile.css">
+<link rel="stylesheet" href="../css/layout-compartido.css">
+<script defer src="../js/data.js"></script>
+<script defer src="../js/datos/coche-compartido.js"></script>
+<script defer src="../js/ui.js"></script>
+<script defer src="../js/nav.js"></script>
+<script defer src="../js/coche-compartido.js"></script>
+</head>
+<body class="mob-body" data-module="compartido" data-page="compartido-verificacion">
+<a class="c-index-link c-index-link--floating" href="../login.html">← Cambiar de perfil</a>
+<main class="mob-stage">
+  <div class="c-phone-frame" data-accent="compartido">
+    <div class="c-phone-frame__screen">
+      <span class="c-phone-frame__notch" aria-hidden="true"></span>
+      <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
+      <header class="app-bar">
+        <a class="c-btn c-btn--ghost c-btn--icon app-bar__back" href="perfil.html" aria-label="Volver"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <h1 class="app-bar__title">Verificar mi perfil</h1>
+      </header>
+      <div class="c-phone-frame__content">
+        <div class="app-content cc-pila">
+          <div class="cc-fila"><h2 style="margin:0;font-size:var(--fs-22)">Tu perfil</h2><span data-estado aria-live="polite"></span></div>
+          <form class="cc-pila" id="form-perfil" data-paso="sin">
+            <p class="u-muted" style="margin:0">Haz tres fotos. Una persona del equipo las revisa.</p>
+            <button class="cc-foto" type="button" aria-pressed="false" data-foto><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span><strong>Documento, por delante</strong><small>DNI, NIE o pasaporte</small></span><span class="u-small" data-hecho>Hacer foto</span></button>
+            <button class="cc-foto" type="button" aria-pressed="false" data-foto><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span><strong>Documento, por detrás</strong><small>Que se lean todos los datos</small></span><span class="u-small" data-hecho>Hacer foto</span></button>
+            <button class="cc-foto" type="button" aria-pressed="false" data-foto><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon c-icon--lg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><span><strong>Tu cara</strong><small>De frente y con buena luz</small></span><span class="u-small" data-hecho>Hacer foto</span></button>
+            <div class="c-alert"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span><div class="c-alert__body"><strong class="c-alert__title">Tus fotos no se publican</strong>Tus compañeros solo ven si tu perfil está verificado.</div></div>
+            <button class="c-btn c-btn--primary c-btn--lg c-btn--block" type="submit" disabled data-enviar>Enviar a revisión</button>
+            <a class="c-btn c-btn--ghost c-btn--block" href="trayecto.html">Ahora no</a>
+          </form>
+          <section class="cc-pila" data-paso="revision" hidden>
+            <div class="c-alert"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div class="c-alert__body"><strong class="c-alert__title">Estamos revisando tu perfil</strong>Te avisaremos en la aplicación. Mientras tanto, puedes preparar tu trayecto.</div></div>
+            <a class="c-btn c-btn--secondary c-btn--block" href="trayecto.html">Preparar mi trayecto</a>
+          </section>
+          <section class="cc-pila" data-paso="verificado" hidden>
+            <div class="c-alert c-alert--success"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div class="c-alert__body"><strong class="c-alert__title">Tu perfil está verificado</strong>Tus compañeros lo verán junto a tu nombre.</div></div>
+            <div class="c-card"><div class="cc-cuerpo">
+              <label class="c-switch"><input type="checkbox" role="switch" data-mujeres> <strong>Viajar solo entre mujeres</strong></label>
+              <p class="u-small u-muted" data-aviso-mujeres></p>
+            </div></div>
+            <a class="c-btn c-btn--primary c-btn--lg c-btn--block" href="trayecto.html">Continuar con mi trayecto</a>
+          </section>
+        </div>
+      </div>
+      
+      <span class="c-phone-frame__home" aria-hidden="true"></span>
+    </div>
+  </div>
+  <p class="mob-caption">App de coche compartido · Verificar mi perfil</p>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var D = TAD.compartido, f = TAD.fmt, h = f.html, $ = CC.$, todos = CC.todos, poner = CC.poner;
+  function pintar() {
+    var e = CC.perfil();
+    $("[data-estado]").innerHTML = CC.estado(CC.nombrePerfil(e));
+    todos("[data-paso]").forEach(function (x) { x.hidden = x.getAttribute("data-paso") !== e; });
+  }
+  CC.opcionMujeres($("[data-mujeres]"), $("[data-aviso-mujeres]"));
+  document.addEventListener("cc:perfil", pintar);
+  pintar();
+  // Las fotos son simuladas: no se abre la cámara ni se sube nada
+  todos("[data-foto]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      b.setAttribute("aria-pressed", "true");
+      b.querySelector("[data-hecho]").textContent = "Lista";
+      $("[data-enviar]").disabled = todos('[data-foto][aria-pressed="false"]').length > 0;
+    });
+  });
+  $("#form-perfil").addEventListener("submit", function (e) { e.preventDefault(); CC.pedirRevision(); pintar(); $(".c-phone-frame__content").scrollTop = 0; });
+});
+</script>
+</body>
+</html>

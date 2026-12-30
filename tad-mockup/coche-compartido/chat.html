@@ -29,6 +29,7 @@
   <div class="cc-vista cc-selector" role="group" aria-label="Ver el chat como"><button type="button" data-ver="cc1" aria-pressed="true">Móvil de la viajera</button><button type="button" data-ver="cc2" aria-pressed="false">Móvil del conductor</button></div>
   <div class="cc-escena">
     <figure data-vista="cc1" class="is-visible">
+      <figcaption class="cc-movil" data-pie></figcaption>
       <div class="c-phone-frame" data-accent="compartido"><div class="c-phone-frame__screen">
         <span class="c-phone-frame__notch" aria-hidden="true"></span>
       <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
@@ -48,10 +49,10 @@
       </nav>
         <span class="c-phone-frame__home" aria-hidden="true"></span>
       </div></div>
-      <figcaption class="mob-caption" data-pie></figcaption>
     </figure>
     <figure data-vista="cc2">
-      <div class="c-phone-frame" data-accent="compartido"><div class="c-phone-frame__screen">
+      <figcaption class="cc-movil" data-pie></figcaption>
+      <div class="c-phone-frame cc-oscuro" data-accent="compartido"><div class="c-phone-frame__screen">
         <span class="c-phone-frame__notch" aria-hidden="true"></span>
       <div class="c-phone-frame__status" aria-hidden="true"><span data-tad-hora></span><span class="c-phone-frame__indicators"><span class="c-phone-frame__signal"><i></i><i></i><i></i><i></i></span><span class="c-phone-frame__battery"></span></span></div>
         <header class="app-bar">
@@ -70,7 +71,6 @@
       </nav>
         <span class="c-phone-frame__home" aria-hidden="true"></span>
       </div></div>
-      <figcaption class="mob-caption" data-pie></figcaption>
     </figure>
   </div>
 </main>
@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var yo = v.getAttribute("data-vista"), otros = [ch.conductor].concat(ch.pasajeros).filter(function (x) { return x !== yo; });
     v.querySelector("[data-titulo]").textContent = CC.lista(otros);
     v.querySelector("[data-viaje]").textContent = "Viaje de hoy · " + D.enCurso.salida;
-    v.querySelector("[data-pie]").textContent = D.nombreCorto(yo) + (yo === ch.conductor ? ", conductor" : ", viajera");
+    v.querySelector("[data-pie]").textContent = (yo === ch.conductor ? "Conductor · " : "Viajera · ") + D.nombreCorto(yo);
     v.querySelector("[data-rapidos]").innerHTML = ch.rapidos[yo].map(function (t) { return '<button class="c-chip" type="button" data-rapido>' + h(t) + "</button>"; }).join("");
   });
 

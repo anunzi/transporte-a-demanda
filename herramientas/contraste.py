@@ -42,6 +42,10 @@ PAREJAS = [
     ("Coche compartido: enlace sobre blanco", "--tad-teal-700", "--surface", TEXTO),
     ("Coche compartido: enlace sobre fondo suave", "--tad-teal-700", "--surface-alt", TEXTO),
     ("Coche compartido: texto sobre fondo verde azulado claro", "--tad-teal-800", "--tad-teal-100", TEXTO),
+    ("Chat del conductor (oscuro): texto", "--surface", "--ink-700", TEXTO),
+    ("Chat del conductor (oscuro): texto secundario", "--ink-300", "--ink-900", TEXTO),
+    ("Chat del conductor (oscuro): menú inferior", "--ink-300", "--ink-800", TEXTO),
+    ("Chat del conductor (oscuro): menú inferior activo", "--tad-teal-100", "--ink-800", TEXTO),
     # Formularios
     ("Mensaje de error de un campo", "--tad-red-800", "--surface", TEXTO),
     ("Texto de campo desactivado", "--color-disabled-text", "--color-disabled-bg", TEXTO),

@@ -32,10 +32,11 @@
       <div class="c-phone-frame__content">
         <div class="app-content cc-pila">
           <div class="c-card"><div class="cc-cuerpo"><div class="cc-fila" data-persona></div><ul class="cc-datos"><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Correo verificado</li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="c-icon" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Teléfono verificado</li></ul></div></div>
+          <a class="c-card c-card--link" href="verificacion.html"><span class="cc-cuerpo cc-fila" style="display:flex"><strong>Verificación</strong><span data-verificacion></span></span></a>
           <div class="c-card"><div class="cc-cuerpo"><h2 class="app-section__title">Cómo viajo</h2><div class="cc-selector" role="group" aria-label="Papel habitual"><button type="button" data-papel="pasajero">Pasajera</button><button type="button" data-papel="ambos">Las dos</button><button type="button" data-papel="conductor">Conductora</button></div><dl class="c-datalist" data-coche></dl></div></div>
           <div class="c-card"><div class="cc-cuerpo"><h2 class="app-section__title">Seguridad y privacidad</h2>
             <label class="c-switch"><input type="checkbox" role="switch" data-mujeres> Viajar solo entre mujeres</label>
-            <p class="u-small u-muted">Solo verás a otras mujeres, y solo ellas te verán.</p>
+            <p class="u-small u-muted" data-aviso-mujeres></p>
             <label class="c-switch"><input type="checkbox" role="switch"> Mostrar mi teléfono a mis compañeros</label>
             <p class="u-small u-muted">Desactivado, habláis solo por el chat.</p></div></div>
           <div class="c-card"><ul class="c-list">
@@ -67,8 +68,9 @@ document.addEventListener("DOMContentLoaded", function () {
   function papel(x) { CC.guardar("papel", x); todos("[data-papel]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-papel") === x)); }); $("[data-coche]").hidden = x === "pasajero"; }
   papel(CC.leer("papel", yo.rol));
   todos("[data-papel]").forEach(function (b) { b.addEventListener("click", function () { papel(b.getAttribute("data-papel")); }); });
-  var sw = $("[data-mujeres]"); sw.checked = CC.leer("mujeres", false);
-  sw.addEventListener("change", function () { CC.guardar("mujeres", sw.checked); });
+  function sello() { $("[data-verificacion]").innerHTML = CC.estado(CC.nombrePerfil(CC.perfil())); }
+  CC.opcionMujeres($("[data-mujeres]"), $("[data-aviso-mujeres]"));
+  document.addEventListener("cc:perfil", sello); sello();
 });
 </script>
 </body>

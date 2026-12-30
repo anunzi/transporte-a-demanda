@@ -9,16 +9,18 @@ Publicada en: https://dodgerblue-aardvark-898542.hostingersite.com/
 - `index.html` es la **portada** (la landing institucional): es lo primero que se ve al abrir el sitio.
 - Su botón de acceso lleva a `login.html`, donde se elige el perfil: Ciudadano → portal del viajero, Conductor → app del conductor, Operador → centro de control, Administración → cuadro de mando. Debajo, «Probar las versiones en la aplicación» abre la app del viajero y la del conductor.
 - Dentro de cada perfil se navega con su propio menú. La barra superior «← Cambiar de perfil» vuelve al acceso.
-- `paginas.html` es el **menú completo de páginas** (las 42 pantallas agrupadas por módulo), para el equipo: se llega desde un enlace discreto al pie del acceso.
+- `paginas.html` es el **menú completo de páginas** (las 44 pantallas agrupadas por módulo), para el equipo: se llega desde un enlace discreto al pie del acceso.
 - La historia es la de un solo día: **martes 14 de abril de 2026**. El backoffice y la app del conductor muestran las **09:40**; el seguimiento del viajero (web y app) muestra las **10:08**, cuando la furgoneta de Josefa está a 4 minutos.
 - El hilo que une todas las pantallas: la reserva **TAD-2026-04187** de Josefa Martín, en la ruta **R2**, con el vehículo **4521 LKT** y la conductora **Carmen Ortega**, que va 12 minutos tarde por obras en la CM-1004.
 
 ## Coche compartido (módulo complementario)
 
-App aparte, con su propio público y color, dentro de la misma plataforma: `coche-compartido/` (12 pantallas; empieza en `index.html`). Se llega desde la portada, el acceso y el menú de páginas.
+App aparte, con su propio público y color, dentro de la misma plataforma: `coche-compartido/` (13 pantallas; empieza en `index.html`). Se llega desde la portada, el acceso y el menú de páginas.
 
 - **Historia**: Laura va cada día de Robledillo al Polígono El Río. Hoy vuelve a las 15:10 con Marcos, que conduce, y con Nerea. El jueves conduce ella.
-- **Chat**: `chat.html` muestra a la vez el móvil de la viajera y el del conductor. «Reproducir la conversación» la simula mensaje a mensaje y se puede escribir en los dos.
+- **Chat**: `chat.html` muestra a la vez el móvil de la viajera (claro) y el del conductor (oscuro). «Reproducir la conversación» la simula mensaje a mensaje y se puede escribir en los dos.
+- **Perfil verificado**: `verificacion.html`. Habilita la opción solo entre mujeres. Para verla bloqueada, empieza por `registro.html`; en la maqueta la revisión se aprueba sola en unos segundos.
+- **Administración**: `admin/coche-compartido.html` (resumen, perfiles, viajes, incidencias y reglas).
 - **Datos**: `js/datos/coche-compartido.js`. Los importes salen de `reglas` y son **de ejemplo**: faltan las reglas del AUF.
 - **Piezas comunes**: `js/coche-compartido.js` y `css/layout-compartido.css`. Lo que se toca en la demostración se recuerda solo en esa pestaña; al cerrarla, vuelve al principio.
 
